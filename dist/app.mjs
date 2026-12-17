@@ -147,6 +147,7 @@ function nominate(p){
     const uri=new URL(GITHUB+(branch?repo:HUB)+'/issues/new')
     uri.searchParams.set('title',(branch?'Branch · ':'Nomination · ')+fields[0])
     uri.searchParams.set('body',(branch?'Parent question · '+p.title+'\n'+ballot(p):'Project · '+GITHUB+repo)+'\n\n## Question\n\n'+fields[0]+'\n\n## Starting thesis\n\n'+fields[1]+'\n\n## Community and first step\n\n'+fields[2])
+    if(uri.toString().length>7200){$('error').textContent='Please shorten this draft or use the GitHub issue template directly.';return}
     location.assign(uri.toString())
   }
 }
@@ -244,4 +245,3 @@ try{
   $('live').textContent='Directory unavailable.'
   $('list').innerHTML='<p>Read the '+link(root,'public GitHub directory')+'.</p>'
 }
-

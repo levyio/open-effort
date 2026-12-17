@@ -29,6 +29,16 @@ Each project begins with a question and a thesis you can challenge. Open a discu
 
 A GitHub page presents links. A downloaded folder contains **START.html** for an offline chooser. Compatible assistants can offer the choice on first interaction, and trusted VS Code workspaces can use an optional folder-open task. See [the setup guide](START.md).
 
+## Match an available task automatically
+
+From a downloaded copy, run this command for a single recommendation across all listed projects. The JSON includes the live ballot count, task link and starting revision. No code from the listed repositories is executed.
+
+```sh
+python3 contribute.py once --directory --minutes 15 --json
+```
+
+Use `python3 contribute.py schedule --directory --minutes 15` to prepare an AI schedule request or opt into recurring read-only checks in the foreground. Ctrl+C stops the checker. Without `--directory`, the selector works on Open Effort itself.
+
 ## Develop Open Effort
 
 [Directory progress](PROGRESS.md) · [Contribution guide](CONTRIBUTING.md) · [Public catalogue](dist/projects.json) · [Open nominations](https://github.com/levyio/open-effort/issues?q=is%3Aissue+%22Nomination%22+in%3Atitle)

@@ -50,10 +50,14 @@ To stop, pause or delete the task in the service where you enabled it. If you ca
 ```sh
 python3 contribute.py once --minutes 15 --skill accessibility
 python3 contribute.py once --json
+python3 contribute.py once --directory --minutes 15 --json
+python3 contribute.py schedule --directory
 python3 contribute.py schedule
 python3 contribute.py none
 python3 -m unittest test_contribute
 ```
+
+Use `--directory` to match across projects by live vote count. Omit it for tasks on this directory itself. Computing batches have their own interactive opt-in and are excluded from automated claims.
 
 The selector uses public GitHub reads, with no token. By default it accepts any area up to 30 minutes. Use exact area names in the map. It returns `available`, `no_match` or `unverified`. Network failures, incomplete history and rate limits leave availability unverified. In schedule mode you can generate an AI request, or explicitly type `START` to check now and every 24 or 168 hours in the foreground. Ctrl+C or closing the terminal stops the loop. It only recommends tasks and never installs a service.
 

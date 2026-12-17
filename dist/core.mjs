@@ -4,7 +4,7 @@ export const GITHUB = 'https://github.com/'
 export const API = 'https://api.github.com/repos/'
 export function slug(value) {
   const match=value.trim().match(/^(?:https:\/\/github\.com\/)?([a-z0-9][a-z0-9-]{0,38})\/([a-z0-9_.-]{1,100})\/?$/i)
-  if(!match || /^\.+$/.test(match[2]) || match[1].endsWith('-')) return ''
+  if(!match || /^\.*$/.test(match[2].replace(/\.git$/i,'')) || match[1].endsWith('-')) return ''
   return match[1]+'/'+match[2].replace(/\.git$/i,'')
 }
 export function rank(catalog, totals, sort='votes', date=new Date()) {
@@ -40,7 +40,7 @@ export function status(issue, number, reviews, repo, comments=[]){
 }
 export function request(project, time, area, mode, cadence, checkOnly, task){
   const single=project?GITHUB+project.repo:GITHUB+HUB
-  const subject=project?project.title:'any reviewed Open Effort project'
+  const subject=project?project.title:'any listed Open Effort project'
   const lead=mode==='schedule'?
     'I opt into '+cadence+' checks for '+subject+'. Confirm day, local time and time zone with me before creating one schedule. Check for duplicates. Verify its next run and explain how to cancel. If unsupported, say so. Each run has the following limits. ':
     'I choose one contribution to '+subject+'. Do not schedule anything. '

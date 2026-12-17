@@ -50,6 +50,32 @@ class Participation(unittest.TestCase):
         self.assertEqual({o["value"] for o in task["inputs"][0]["options"]},
                          {"once", "schedule", "none"})
 
+    def test_cross_project_priority_and_budget(self):
+        def fetch(path, repo=app.REPO):
+            if repo != app.REPO:
+                if path.startswith("/contents/"):
+                    queue = self.md.replace(app.REPO, repo)
+                    if repo == "team/priority":
+                        queue = queue.splitlines()[0]
+                    return {"content": base64.b64encode(queue.encode()), "encoding": "base64"}
+                return self.get(path)
+            if path == "/branches/main":
+                return self.get(path)
+            if path.startswith("/issues?"):
+                return [{"number": 1, "reactions": {"+1": 3}},
+                        {"number": 2, "reactions": {"+1": 5}}]
+            entries = [{"repo": "team/second", "ballot": 1},
+                       {"repo": "team/priority", "ballot": 2}]
+            return {"content": base64.b64encode(json.dumps(entries).encode()), "encoding": "base64"}
+        top = app.directory(fetch=fetch, now=NOW)
+        self.assertEqual(top["project"], "team/priority")
+        self.assertIn("team/priority", app.brief(top))
+        self.assertEqual(app.directory(minutes=10, fetch=fetch, now=NOW)["project"], "team/second")
+        self.assertEqual(app.directory(minutes=5, fetch=fetch, now=NOW)["status"], "no_match")
+        with self.assertRaises(ValueError):
+            app.directory(fetch=lambda path: [] if path.startswith("/issues?") else fetch(path))
+
+
     def test_budget_and_order(self):
         self.assertEqual(self.choose()["skill"], "software")
         self.assertEqual(self.choose(minutes=15)["skill"], "language")
