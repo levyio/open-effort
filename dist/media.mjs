@@ -87,6 +87,11 @@ function update(){
   visible=6
   const q=state()
   scope=q.scope
+  for(const name of ['takeCheck','seeChecks']){
+    const u=new URL($(name).href)
+    u.searchParams.set('topic',q.place)
+    $(name).href=u.href
+  }
   extras=extras.filter(p=>p!==q.place)
   targets=[q.place,...extras]
   $('feedback').textContent=''

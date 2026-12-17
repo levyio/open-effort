@@ -4,6 +4,8 @@ The directory and the first civic and media inquiries are open for review. [Demo
 
 [Live six-repository report](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html) · [Media explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [Open tasks](https://github.com/levyio/open-effort/issues) · [Work in review](https://github.com/levyio/open-effort/pulls) · [Resolved issues](https://github.com/levyio/open-effort/issues?q=is%3Aissue+is%3Aclosed) · [How to join](START.md)
 
+[One small check](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [Community results](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=results) · [Platform proposals and feedback](https://open-effort.wavy-pig-4131.chatgpt.site/board.html) · [Pilot limits](PILOT.md). These activities run separately from the GitHub queue.
+
 ## Priorities
 
 Read from the top. Choose the first free task that fits your abilities and time. Each link shows the current discussion and status. Estimates are in minutes.

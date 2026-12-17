@@ -80,7 +80,7 @@ function project(p){
   show(p.title,`<p class="sub">${esc(p.area)} · ${esc(p.stage)}</p>
     <h3>${esc(p.question)}</h3><p><strong>Starting thesis.</strong> ${esc(p.thesis)}</p>
     <p>${esc(p.alternative)}</p>
-    ${civic?'<div class="actions"><a class="primary" href="democracy.html">Explore the democracy lab</a><a class="border" href="democracy.html#compute">Lend computing time</a></div>':p.id==='journalism'?'<div class="actions"><a class="primary" href="journalism.html">Compare coverage</a><a class="border" href="journalism.html#api">Data &amp; API</a></div>':'<p class="sub">Research draft. Independent scientific review is pending.</p>'}
+    ${civic?'<div class="actions"><a class="primary" href="democracy.html">Explore the democracy lab</a><a class="border" href="democracy.html#compute">Lend computing time</a><a class="border" href="join.html?mode=computer">Share a calculation</a></div>':p.id==='journalism'?'<div class="actions"><a class="primary" href="journalism.html">Compare coverage</a><a class="border" href="join.html">Check one source</a><a class="border" href="journalism.html#api">Data &amp; API</a></div>':'<p class="sub">Research draft. Independent scientific review is pending.</p>'}
     <div class="actions"><button class="primary" data-open="match/${p.id}">Contribute</button>${vote(p)}<button class="text" data-open="branch/${p.id}">Propose a branch</button></div>
     <h3>Progress and open questions</h3><small id="state">Checking GitHub…</small><ul id="tasks"></ul>
     <p>${link(repo+'/blob/main/'+p.proof,'Read the research')} · ${link(ballot(p),'Discuss')} · ${link(repo+'/blob/main/PROGRESS.md','Progress map')} · ${link(repo,'Repository')}</p>
@@ -134,7 +134,7 @@ function guide(){
   <h3>What belongs here?</h3><p>Public source, clear reuse rights, a specific community need, a way to challenge claims and a small task with a public record. People must be free to decline. Anyone can propose a direction.</p>
   <h3>Vote on priorities</h3><p>One thumbs-up per GitHub account on a project’s opening post. The default order uses the current total, highest first. Ties rotate daily at midnight UTC. If counts are unavailable, the whole list rotates without an interest ranking.</p>
   <p>Popularity cannot prove benefit. Each project explains who might benefit and what remains uncertain. No extra votes for money, AI runs or processor time.</p>
-  <h3>Choose your contribution</h3><p>Pick a task yourself, give your assistant a time limit, or run one local batch in the <a href="democracy.html#compute">democracy lab</a>. A schedule belongs to you. You can stop it in your assistant. Browsing starts no computation or recurring tasks.</p>
+  <p><a href="join.html?mode=priority">Mark an overlooked or urgent project</a> without GitHub. Browser choices are counted separately. <a href="board.html">Review design proposals</a> and see who decides.</p><h3>Choose your contribution</h3><p>Pick a task yourself, give your assistant a time limit, or run one local batch in the <a href="democracy.html#compute">democracy lab</a>. A schedule belongs to you. You can stop it in your assistant. Browsing starts no computation or recurring tasks.</p>
   <p>The directory checks public activity through GitHub’s API. Your drafts stay in the page until you choose to share them.</p>
   <p>${link(root+'/blob/main/PROTOCOL.md','Read the full protocol')} · ${link(root+'/issues','Public discussions')}</p>`)
 }
@@ -145,7 +145,7 @@ function match(p){
     <div class="grid">${field('minutes','Time per task',[[15,'15 minutes'],[5,'5 minutes'],[10,'10 minutes'],[30,'30 minutes'],[60,'1 hour']])}
     ${field('skill','I can help with',[['any','Any area'],...areas.map(x=>[x,({civic:'Civic design',software:'Code',language:'Translation',compute:'Computer time',accessibility:'Accessibility',evidence:'Evidence review'})[x]||x])])}</div>
     <div class="actions"><button class="primary" id="once">Contribute once</button><button class="border" id="schedule">Set up a schedule</button><button class="text" id="none">Just read</button></div>
-    <div id="output" aria-live="polite"></div><small>Nothing is shared or scheduled here. You choose whether to send a request to your own AI.</small>`)
+    <div id="output" aria-live="polite"></div>${!p||p.id==='journalism'?'<p><a href="join.html">Try a 3-minute source check</a> · <a href="join.html?mode=ai">Set AI limits</a></p>':''}<small>Nothing is shared or scheduled here. You choose whether to send a request to your own AI.</small>`)
   const target=$('output')
   $('none').onclick=()=>{if(p)location.hash='project/'+p.id;else hide()}
   const clear=()=>{version++;target.replaceChildren()}

@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "as_of": "2026-12-17",
+  "scope": "Open Effort website and shared protocol",
+  "authority": "Founder during the pilot",
+  "review": "On request",
+  "items": [
+    {
+      "id": "D01",
+      "theme": "Design",
+      "title": "What should a first-time visitor see?",
+      "status": "proposed",
+      "why": "A visitor offering three minutes needs a clear start. Someone evaluating the work needs evidence before committing.",
+      "basis": "The directory has five projects and a separate contribution page. There is no usability study yet.",
+      "choices": [
+        [
+          "A",
+          "Start with a task",
+          "Show the three-minute source check first. Quick to start, but one topic gets more attention."
+        ],
+        [
+          "B",
+          "Start with the questions",
+          "Show all five questions first. Visitors can choose a subject, with another step before working."
+        ],
+        [
+          "C",
+          "Keep both routes",
+          "Retain the directory and its direct contribution link. Test the alternatives with willing readers first."
+        ]
+      ],
+      "recommend": "C",
+      "test": "Ask five volunteers on phones to find a task and its source without guidance. Record completion, time and confusion, with permission. Keep the existing layout available for rollback.",
+      "source": "./#projects",
+      "sourceLabel": "See the current homepage"
+    },
+    {
+      "id": "P02",
+      "theme": "Public priorities",
+      "title": "Should the community signal influence task selection?",
+      "status": "proposed",
+      "why": "People without GitHub can flag an urgent or overlooked project. A browser choice can be repeated from another device.",
+      "basis": "The GitHub ballot and the browser survey currently use different units. Neither represents the general public.",
+      "choices": [
+        [
+          "A",
+          "Keep separate views",
+          "Continue ranking by GitHub votes and let people choose an alternative view."
+        ],
+        [
+          "B",
+          "Reserve a discovery slot",
+          "Give one overlooked question a rotating position beside the ranked list, with its own label."
+        ],
+        [
+          "C",
+          "Trial a combined ranking",
+          "Test a weighting formula offline before considering a public change."
+        ]
+      ],
+      "recommend": "B",
+      "test": "Preview a labelled slot for each project in turn. Check whether it creates extra visibility without hiding any ranking or overriding a contributor’s choice.",
+      "source": "join.html?mode=priority",
+      "sourceLabel": "See priority signals"
+    },
+    {
+      "id": "G03",
+      "theme": "Governance",
+      "title": "When should a rotating team take over?",
+      "status": "proposed",
+      "why": "One decision maker is practical for a pilot and can become a bottleneck as participation grows.",
+      "basis": "There is no appointed board. The roles and terms below are suggestions for discussion.",
+      "choices": [
+        [
+          "A",
+          "Founder decides for now",
+          "Invite advice and publish decisions. Revisit when regular contributors volunteer."
+        ],
+        [
+          "B",
+          "Try rotating advisers",
+          "Three volunteers rotate facilitator, evidence reviewer and community advocate for three sessions. The founder retains final approval."
+        ],
+        [
+          "C",
+          "Draft shared authority",
+          "Write a charter for member selection, terms, conflicts, appeals and a limited decision mandate before delegating anything."
+        ]
+      ],
+      "recommend": "A",
+      "test": "Invite willing contributors to rehearse one low-risk design decision. Compare reasons, workload and missing voices. Any transfer of authority needs a separate recorded decision.",
+      "source": "https://github.com/levyio/open-effort/blob/main/GOVERNANCE.md",
+      "sourceLabel": "Read the proposed transition"
+    }
+  ],
+  "history": []
+}

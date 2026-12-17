@@ -82,7 +82,19 @@ function render(){
   }
   if(!board.children.length)board.append(el('p','No tasks match this filter. Select all statuses to see the rest of the map.','note'))
 }
+async function pilotTotals(){
+  const target=$('communityTotals')
+  try{
+    const res=await fetch('api/v2/status',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)})
+    const summary=await res.json()
+    const sources=summary.topics.filter(x=>x.topic!=='computer')
+    const batches=summary.topics.find(x=>x.topic==='computer')
+    const sum=fn=>sources.reduce((n,row)=>n+fn(row),0)
+    target.textContent=sum(x=>x.reports)+' source reports · '+sum(x=>x.totals.aligned)+' matching listing checks · '+sum(x=>x.totals.correction+x.totals.unclear+x.totals.disputed)+' for review · '+batches.totals.aligned+' of 216 batches matched. All counts are provisional.'
+  }catch{target.textContent='Pilot totals unavailable. Check the results directly.'}
+}
 async function refresh(){
+  pilotTotals()
   for(const id of ['refresh','json','md','project','state'])$(id).disabled=true
   $('totals').replaceChildren()
   $('queues').replaceChildren()

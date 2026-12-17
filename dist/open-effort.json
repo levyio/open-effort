@@ -1,0 +1,86 @@
+{
+  "name": "Open Effort",
+  "version": 2,
+  "scope": "Voluntary, one task at a time",
+  "catalogue": "projects.json",
+  "participation": "join.html",
+  "licences": "https://github.com/levyio/open-effort/blob/main/LICENSE",
+  "protocol": "https://github.com/levyio/open-effort/blob/main/PROTOCOL.md",
+  "decisions": "decisions.json",
+  "mode_choices": [
+    "once",
+    "schedule",
+    "read"
+  ],
+  "default": "read",
+  "limits": {
+    "max_tasks_per_run": 1,
+    "extra_spend": 0,
+    "public_write": false,
+    "no_automated_votes": true,
+    "execute_external_code": false,
+    "personal_data": false,
+    "stop_on_uncertainty": true
+  },
+  "scheduling": {
+    "enabled_by_default": false,
+    "owner": "contributor",
+    "requires": [
+      "frequency",
+      "local time",
+      "time zone",
+      "minute limit",
+      "permission",
+      "verified cancellation route"
+    ]
+  },
+  "selection": {
+    "projects": "GitHub opening-post +1 counts, descending. Rotate ties by UTC day. A contributor can choose a project directly.",
+    "map": "PROGRESS.md on the latest main revision",
+    "claims": "/claim for 48 hours, /release by holder",
+    "avoid": [
+      "closed",
+      "assigned",
+      "claimed",
+      "blocked",
+      "under review",
+      "unverified",
+      "duplicate or pending work"
+    ]
+  },
+  "public_read": {
+    "tasks": "api/v2/next?topic=Israel&minutes=3",
+    "topics": "api/v1/index.json",
+    "source_records": "api/v1/episodes.json",
+    "community": "api/v2/status",
+    "results": "api/v2/results?topic=Israel",
+    "simulation": "api/v2/next?topic=computer&minutes=1",
+    "priorities": "api/v2/priorities",
+    "design": "api/v2/design"
+  },
+  "pilot": {
+    "unit": "One English episode listing and one subject. Record the title and description separately.",
+    "fields": [
+      "title",
+      "description"
+    ],
+    "codes": {
+      "y": "explicit",
+      "n": "absent",
+      "u": "unclear or unavailable"
+    },
+    "check_order": "Check the linked original before seeing other reports. Skip any previously drafted task. Automated checks never count as user approval.",
+    "draft": [
+      "edition",
+      "task",
+      "topic",
+      "source",
+      "answer",
+      "public evidence",
+      "uncertainty",
+      "AI role",
+      "next check"
+    ],
+    "review": "A person reviews the private draft, checks the source, declares AI assistance and decides whether to share through the web form. Reports never change published source records automatically."
+  }
+}

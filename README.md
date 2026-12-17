@@ -4,11 +4,15 @@
 
 **Starting thesis.** A community can move difficult work forward one small contribution at a time. People choose the priorities, decide what they can offer and remain free to question the project itself.
 
-**[Explore the public directory](https://open-effort.wavy-pig-4131.chatgpt.site/)** · [Contribute once](https://open-effort.wavy-pig-4131.chatgpt.site/#match) · [Set up a schedule](START.md#scheduled-contributions) · [Just read](#about-the-project)
+**[Explore the public directory](https://open-effort.wavy-pig-4131.chatgpt.site/)** · [Contribute once](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [Set up a schedule](START.md#scheduled-contributions) · [Just read](#about-the-project)
 
 [Nominate a project](https://open-effort.wavy-pig-4131.chatgpt.site/#nominate) · [Open a different direction](https://github.com/levyio/open-effort/issues/new?template=branch.md) · [Read the protocol](PROTOCOL.md) · [Français](FR.md)
 
 [Live progress across the projects](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html) · [Coverage explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [Media API](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html#api)
+
+**[Check one source in three minutes](https://open-effort.wavy-pig-4131.chatgpt.site/join.html)** · [Give your AI a task](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=ai) · [Choose a priority](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=priority) · [Decision board](https://open-effort.wavy-pig-4131.chatgpt.site/board.html)
+
+No GitHub account is needed to take part on the website. After sharing a check or calculation you can choose between two homepage designs in one tap, or skip. [How your answer counts](PILOT.md) · [Who decides](GOVERNANCE.md) · [Suggest a change](https://github.com/levyio/open-effort/issues/new?template=proposal.md)
 
 ## About the project
 
@@ -26,7 +30,7 @@ Each project begins with a question and a thesis you can challenge. Open a discu
 
 - **A few minutes.** Use [Find me a task](https://open-effort.wavy-pig-4131.chatgpt.site/#match). Choose an area and a time limit. Check the issue, share a finding if you wish, and leave the next person a clear starting point.
 - **Your own AI.** Point it to [the public protocol](PROTOCOL.md#a-request-for-your-ai). It can check the current priorities or draft one contribution. A recurring run needs your own scheduling service and explicit confirmation. No one needs your password or API key.
-- **Your computer.** [Run one browser batch](https://open-effort.wavy-pig-4131.chatgpt.site/democracy.html#compute) and compare it with another volunteer's report. The first exercise uses only invented ballots.
+- **Your computer.** [Run one browser batch](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=computer) and compare it with another volunteer's report. The first exercise uses only invented ballots.
 - **Just reading.** Nothing is installed or scheduled. Votes, comments and contributions are optional.
 
 A GitHub page presents links. A downloaded folder contains **START.html** for an offline chooser. Compatible assistants can offer the choice on first interaction, and trusted VS Code workspaces can use an optional folder-open task. See [the setup guide](START.md).
@@ -51,15 +55,15 @@ For the [media explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journali
 
 [Directory progress](PROGRESS.md) · [Contribution guide](CONTRIBUTING.md) · [Public catalogue](dist/projects.json) · [Open nominations](https://github.com/levyio/open-effort/issues?q=is%3Aissue+%22Nomination%22+in%3Atitle)
 
-The editable website is in [dist](dist). It works as a static site without a build step. From the repository root, use Python 3.9 or later and Node 18 or later.
+The editable website is in [dist](dist). The directory and explorer also work on static hosting. For the shared contribution service and full tests use Node 22.13 or later with built-in SQLite and Python 3.9 or later.
 
 ```sh
 python3 -m unittest test_contribute
 node --test tests/*.test.mjs
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+node server/self-host.mjs
 ```
 
-Open [the local directory](http://127.0.0.1:8000/). The interface queries public GitHub data for votes, open work and voluntary batch reports. No site account, analytics or private database is required by this code. GitHub handles public reactions, nominations, comments and pull requests. The page labels missing data rather than inventing counts. Forks can serve the same source and choose a different community.
+Open [the local directory](http://127.0.0.1:8000/). The interface queries public GitHub data for votes, open work and voluntary batch reports. The [community service](PILOT.md) records voluntary coded answers in a database and exposes aggregate results. No account is needed for these checks. GitHub handles public reactions, nominations, comments and pull requests. The page labels missing data rather than inventing counts. Forks can serve the same source and choose a different community.
 
 ## First edition · 17 December 2026
 

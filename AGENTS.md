@@ -18,3 +18,9 @@ Keep work private by default. A task choice alone grants no permission to post, 
 ## Across the directory
 
 If the user offers time across projects, follow [PROTOCOL.md](PROTOCOL.md). The public list in dist/projects.json identifies the exact ballot and progress map of each reviewed project. Read the current vote counts and rank eligible work by public priority. Keep recommendations separate from votes. If the person chose one project, respect it. If they chose the directory itself, use this repository's own tasks. Never start computing batches, hand over credentials or run code pulled from a listing automatically. Check changes with `node --test tests/*.test.mjs` and `python3 -m unittest test_contribute`.
+
+## Decisions and the browser pilot
+
+Only when asked for a platform review, consult [GOVERNANCE.md](GOVERNANCE.md), [the proposal list](dist/decisions.json), current public issues and relevant feedback. Return a private shortlist of up to three recommendations, alternatives, evidence gaps and reversible tests. No recurring review, vote, appointment, adoption or automatic release. An open proposal, a majority or a copied draft is never approval.
+
+For a short browser task, use [the public format](dist/open-effort.json) and [pilot rules](PILOT.md). Never submit a participant's answers, preferences or project votes as an AI contribution. Use isolated synthetic data for tests. The full suite needs Node 22.13 or later.

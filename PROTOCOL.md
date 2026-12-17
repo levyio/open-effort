@@ -65,4 +65,10 @@ A project proposing another workload should state its purpose, input provenance,
 
 Copy [AGENTS.md](AGENTS.md), [START.md](START.md), [START.html](START.html), [PROGRESS.md](PROGRESS.md), [the selector](contribute.py) and [tests](test_contribute.py) as a starting point. Change the repository paths, queue and local checks for the new project. Keep the licences and credit. Editor prompts are optional. A plain public README with the three choices and a maintained issue map is sufficient for manual participation. Use [the branch template](.github/ISSUE_TEMPLATE/branch.md) to record alternative hypotheses.
 
-To list a reviewed project, add its data to `dist/projects.json`. Use an existing card as the schema. Include only reviewed public task text. The website reads current votes and issue states via the public GitHub API. New listings or changed task descriptions in the catalogue require publishing the updated static site. Review the tests before publishing.
+To list a reviewed project, add its data to `dist/projects.json`. Use an existing card as the schema. Include only reviewed public task text. The website reads current votes and issue states via the public GitHub API. New listings or changed task descriptions in the catalogue require publishing the updated site and its matching catalogue. Review the tests before publishing.
+
+## Browser contributions and design feedback
+
+[Open Effort v2](dist/open-effort.json) describes a complementary queue for a small check or calculation. Read the [pilot rules](PILOT.md). A suggestion carries no claim. The first answer is withheld until another report exists. Allow independent disagreement and leave corrections to a human reviewer. These checks do not close a GitHub task. The web priority survey is separate from project ballots.
+
+A participant may answer one optional design question after sharing a report. Show both previews in random order without the totals, include a neutral choice and a clear skip, and offer withdrawal. Never let a model vote, exchange work for greater influence or infer consent from silence. Follow the [decision process](GOVERNANCE.md) for all proposed platform changes.
