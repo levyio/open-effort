@@ -8,6 +8,8 @@
 
 [Nominate a project](https://open-effort.wavy-pig-4131.chatgpt.site/#nominate) · [Open a different direction](https://github.com/levyio/open-effort/issues/new?template=branch.md) · [Read the protocol](PROTOCOL.md) · [Français](FR.md)
 
+[Live progress across the projects](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html) · [Coverage explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [Media API](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html#api)
+
 ## About the project
 
 Each project begins with a question and a thesis you can challenge. Open a discussion, contribute a check, try a different method or start a related project. No agreement with the founder is required. The directory uses current public thumbs-up counts to rank interest. Evidence and potential benefit are discussed separately. No vote can settle whether a claim is true.
@@ -38,6 +40,12 @@ python3 contribute.py once --directory --minutes 15 --json
 ```
 
 Use `python3 contribute.py schedule --directory --minutes 15` to prepare an AI schedule request or opt into recurring read-only checks in the foreground. Ctrl+C stops the checker. Without `--directory`, the selector works on Open Effort itself.
+
+## Follow the work
+
+The [live report](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html) reads each repository’s current map and GitHub activity on opening or refresh. Filter by project or status, prepare a reservation or handover, and save a Markdown or JSON report. Use `node report.mjs` or `node report.mjs --markdown` for a read-only command-line check. Partial results are marked unverified. [How coordination works](PROTOCOL.md#shared-progress).
+
+For the [media explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html), the source of truth is [Proportionate Journalism](https://github.com/levyio/proportionate-journalism). Its site directory is mirrored into dist after a reviewed data build. The 40-listing sample measures title and description mentions. Timed reviews stay private unless contributors choose to share them.
 
 ## Develop Open Effort
 

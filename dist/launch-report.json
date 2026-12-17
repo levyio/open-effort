@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "checked_at": "2026-12-17T19:49:42.613Z",
+  "complete": true,
+  "counts": {
+    "Open": 21,
+    "Claimed": 0,
+    "In review": 0,
+    "On hold": 0,
+    "Closed": 0,
+    "Parallel batches": 1,
+    "Unverified": 0
+  },
+  "projects": [
+    {
+      "id": "glasses",
+      "title": "Smart glasses for reading",
+      "repo": "levyio/macular-degeneration-smart-glasses",
+      "map_url": "https://github.com/levyio/macular-degeneration-smart-glasses/blob/main/PROGRESS.md",
+      "map_sha": "1153f47b44c3c8ae2174b7ffb05c2701234858e5",
+      "tasks": [
+        {
+          "number": 1,
+          "area": "software",
+          "minutes": 25,
+          "title": "Test a placement that misses the edge but touches a corner",
+          "state": "Open",
+          "updated": "2026-12-17T18:11:48Z",
+          "url": "https://github.com/levyio/macular-degeneration-smart-glasses/issues/1"
+        },
+        {
+          "number": 2,
+          "area": "accessibility",
+          "minutes": 10,
+          "title": "Check the reading demo using only a keyboard",
+          "state": "Open",
+          "updated": "2026-12-17T18:12:07Z",
+          "url": "https://github.com/levyio/macular-degeneration-smart-glasses/issues/2"
+        },
+        {
+          "number": 3,
+          "area": "language",
+          "minutes": 15,
+          "title": "Compare the English and French fallback messages",
+          "state": "Open",
+          "updated": "2026-12-17T18:12:09Z",
+          "url": "https://github.com/levyio/macular-degeneration-smart-glasses/issues/3"
+        }
+      ]
+    },
+    {
+      "id": "democracy",
+      "title": "Rethinking democracy",
+      "repo": "levyio/rethinking-democracy",
+      "map_url": "https://github.com/levyio/rethinking-democracy/blob/main/PROGRESS.md",
+      "map_sha": "3a63eb38f5c2bc35dae9b6cdddb820e41ca4228d",
+      "tasks": [
+        {
+          "number": 1,
+          "area": "civic",
+          "minutes": 10,
+          "title": "Test the idea of shared compromise",
+          "state": "Open",
+          "updated": "2026-12-17T18:32:19Z",
+          "url": "https://github.com/levyio/rethinking-democracy/issues/1"
+        },
+        {
+          "number": 2,
+          "area": "civic",
+          "minutes": 15,
+          "title": "Test a blank-ballot majority and citizen-led reset",
+          "state": "Open",
+          "updated": "2026-12-17T18:32:21Z",
+          "url": "https://github.com/levyio/rethinking-democracy/issues/2"
+        },
+        {
+          "number": 3,
+          "area": "accessibility",
+          "minutes": 10,
+          "title": "Identify a barrier to participation in a public priority vote",
+          "state": "Open",
+          "updated": "2026-12-17T18:32:22Z",
+          "url": "https://github.com/levyio/rethinking-democracy/issues/3"
+        },
+        {
+          "number": 4,
+          "area": "evidence",
+          "minutes": 25,
+          "title": "Find an example of preserving a minority view",
+          "state": "Open",
+          "updated": "2026-12-17T18:32:23Z",
+          "url": "https://github.com/levyio/rethinking-democracy/issues/4"
+        },
+        {
+          "number": 5,
+          "area": "compute",
+          "minutes": 1,
+          "title": "Compare two counting rules on one batch of invented ballots",
+          "state": "Parallel batches",
+          "updated": "2026-12-17T18:32:23Z",
+          "url": "https://github.com/levyio/rethinking-democracy/issues/5"
+        }
+      ]
+    },
+    {
+      "id": "retina",
+      "title": "Retinal cell replacement",
+      "repo": "levyio/retinal-degeneration-cell-replacement",
+      "map_url": "https://github.com/levyio/retinal-degeneration-cell-replacement/blob/main/PROGRESS.md",
+      "map_sha": "e0ce5696a28c78156c90bc83af72193bd4592180",
+      "tasks": [
+        {
+          "number": 1,
+          "area": "evidence",
+          "minutes": 25,
+          "title": "Separate the study plan in R1 from the outcomes reported in R2",
+          "state": "Open",
+          "updated": "2026-12-17T18:11:46Z",
+          "url": "https://github.com/levyio/retinal-degeneration-cell-replacement/issues/1"
+        },
+        {
+          "number": 2,
+          "area": "accessibility",
+          "minutes": 10,
+          "title": "Explain the difference between graft survival and useful vision",
+          "state": "Open",
+          "updated": "2026-12-17T18:12:06Z",
+          "url": "https://github.com/levyio/retinal-degeneration-cell-replacement/issues/2"
+        },
+        {
+          "number": 3,
+          "area": "language",
+          "minutes": 15,
+          "title": "Review the French terms for retinal support and light detection",
+          "state": "Open",
+          "updated": "2026-12-17T18:12:07Z",
+          "url": "https://github.com/levyio/retinal-degeneration-cell-replacement/issues/3"
+        }
+      ]
+    },
+    {
+      "id": "hearing",
+      "title": "Inner-ear hair cell regeneration",
+      "repo": "levyio/sensorineural-hearing-loss-hair-cell-regeneration",
+      "map_url": "https://github.com/levyio/sensorineural-hearing-loss-hair-cell-regeneration/blob/main/PROGRESS.md",
+      "map_sha": "9081ab05e96450010d0e36da35ae73c36adccb9e",
+      "tasks": [
+        {
+          "number": 1,
+          "area": "evidence",
+          "minutes": 25,
+          "title": "Verify the primary hearing outcome reported for H1",
+          "state": "Open",
+          "updated": "2026-12-17T18:11:47Z",
+          "url": "https://github.com/levyio/sensorineural-hearing-loss-hair-cell-regeneration/issues/1"
+        },
+        {
+          "number": 2,
+          "area": "accessibility",
+          "minutes": 10,
+          "title": "Describe a listening outcome in everyday language",
+          "state": "Open",
+          "updated": "2026-12-17T18:12:06Z",
+          "url": "https://github.com/levyio/sensorineural-hearing-loss-hair-cell-regeneration/issues/2"
+        },
+        {
+          "number": 3,
+          "area": "language",
+          "minutes": 15,
+          "title": "Review the French distinction between repair and regrowth",
+          "state": "Open",
+          "updated": "2026-12-17T18:12:08Z",
+          "url": "https://github.com/levyio/sensorineural-hearing-loss-hair-cell-regeneration/issues/3"
+        }
+      ]
+    },
+    {
+      "id": "journalism",
+      "title": "Proportionate Journalism",
+      "repo": "levyio/proportionate-journalism",
+      "map_url": "https://github.com/levyio/proportionate-journalism/blob/main/PROGRESS.md",
+      "map_sha": "1f98bad68fe7d40e58b70987cd04334f1569f91b",
+      "tasks": [
+        {
+          "number": 4,
+          "area": "evidence",
+          "minutes": 25,
+          "title": "Recheck the 16 Al Jazeera English listings for Israel mentions",
+          "state": "Open",
+          "updated": "2026-12-17T19:43:30Z",
+          "url": "https://github.com/levyio/proportionate-journalism/issues/4"
+        },
+        {
+          "number": 5,
+          "area": "evidence",
+          "minutes": 20,
+          "title": "Time one public video and distinguish the presenter from quoted voices",
+          "state": "Open",
+          "updated": "2026-12-17T19:43:31Z",
+          "url": "https://github.com/levyio/proportionate-journalism/issues/5"
+        },
+        {
+          "number": 1,
+          "area": "evidence",
+          "minutes": 15,
+          "title": "Compare two benchmarks for the same coverage sample",
+          "state": "Open",
+          "updated": "2026-12-17T18:32:17Z",
+          "url": "https://github.com/levyio/proportionate-journalism/issues/1"
+        },
+        {
+          "number": 2,
+          "area": "evidence",
+          "minutes": 20,
+          "title": "Design an ownership and funding source record",
+          "state": "Open",
+          "updated": "2026-12-17T18:32:18Z",
+          "url": "https://github.com/levyio/proportionate-journalism/issues/2"
+        },
+        {
+          "number": 3,
+          "area": "language",
+          "minutes": 15,
+          "title": "Suggest a way to code a fictional programme or video",
+          "state": "Open",
+          "updated": "2026-12-17T18:32:20Z",
+          "url": "https://github.com/levyio/proportionate-journalism/issues/3"
+        }
+      ]
+    },
+    {
+      "id": "directory",
+      "title": "Open Effort directory",
+      "repo": "levyio/open-effort",
+      "map_url": "https://github.com/levyio/open-effort/blob/main/PROGRESS.md",
+      "map_sha": "32749046ce98eed527dae352fa7cead9e9855aff",
+      "tasks": [
+        {
+          "number": 4,
+          "area": "accessibility",
+          "minutes": 10,
+          "title": "Check the mobile contribution form",
+          "state": "Open",
+          "updated": "2026-12-17T18:16:51Z",
+          "url": "https://github.com/levyio/open-effort/issues/4"
+        },
+        {
+          "number": 5,
+          "area": "software",
+          "minutes": 25,
+          "title": "Test a tied vote and a missing vote count",
+          "state": "Open",
+          "updated": "2026-12-17T18:16:52Z",
+          "url": "https://github.com/levyio/open-effort/issues/5"
+        },
+        {
+          "number": 6,
+          "area": "language",
+          "minutes": 15,
+          "title": "Make the nomination instructions easier to translate",
+          "state": "Open",
+          "updated": "2026-12-17T18:16:53Z",
+          "url": "https://github.com/levyio/open-effort/issues/6"
+        }
+      ]
+    }
+  ],
+  "notice": "Launch snapshot only. Recheck all issue states and claims on GitHub."
+}

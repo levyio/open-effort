@@ -1,28 +1,117 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proportionate Journalism · Open Effort</title><link rel="icon" href="mark.svg"><meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="style.css"><script type="module" src="labs.mjs"></script>
-</head><body><header><div class="wrap bar"><a href="./" class="brand"><img src="mark.svg" width="38" height="38" alt="">Open Effort</a>
-<nav><a class="hide" href="./#project/journalism">Progress</a><a class="border" href="./#match/journalism">Contribute</a></nav></div></header>
-<main class="article"><p class="eyebrow">Proportionate Journalism · Open question</p><h1>Who gets attention in the media, and compared with what?</h1>
-<p><strong>Starting thesis.</strong> Publishing how attention is measured and how the baseline was chosen can reveal patterns that individual stories miss.</p>
-<p>What if a channel is serving a specific audience or covering an unusually consequential event? Could the comparison itself be biased?</p><div class="actions"><a class="primary" href="https://github.com/levyio/open-effort/issues/12">Discuss and vote</a><a class="border" href="./#branch/journalism">Propose another direction</a></div>
-<section><h2>Same coverage, different conclusions</h2>
-<p>In this invented example a channel devotes 30 of its 100 minutes to an issue. Peers devoted 20% of airtime to it. The same issue accounts for 45% of recorded events. Which comparison should guide your judgement?</p>
-<div class="note">
-<div class="grid"><label>Minutes on one subject<input type="number" id="part" min="0" step="any" value="30"></label>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proportionate Journalism · Open Effort</title>
+<meta name="description" content="Compare place mentions across public programme listings, follow the evidence and contribute a documented review.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="media.css">
+<script type="module" src="media.mjs"></script>
+</head><body>
+<a class="skip" href="#compare">Skip to comparisons</a>
+<header><div class="wrap bar">
+<a class="brand" href="https://open-effort.wavy-pig-4131.chatgpt.site/"><img src="mark.svg" alt="" width="38" height="38">Open Effort</a>
+<nav><a class="hide" href="https://github.com/levyio/proportionate-journalism">GitHub</a><a class="hide" href="https://github.com/levyio/open-effort/issues/12">Discuss and vote</a><a class="border" href="https://open-effort.wavy-pig-4131.chatgpt.site/#match/journalism">Contribute</a></nav>
+</div></header>
+<main>
+<section class="mast"><div class="wrap">
+<p class="eyebrow"><span class="star" aria-hidden="true">✳</span> Media research · Working sample</p>
+<h1>Proportionate <em>Journalism</em></h1>
+<p>Who gets attention in the media, and compared with what?</p>
+<svg viewBox="0 0 220 140" aria-hidden="true"><g transform="rotate(-8 108 70)" stroke="#141a36" stroke-width="3.1" stroke-linejoin="round"><path fill="#141a36" d="M37 24h129v27h26v59q0 12-12 12H48q-11 0-11-12z"/><path fill="#b9eedb" d="M133 47h55v58q0 12-12 12h-43z"/><path fill="#fff" d="M31 19h129v86q0 12 16 12H45q-14 0-14-12z"/><path stroke-width="5" d="M44 34h103"/><path fill="#ffc85c" d="M45 46h42v32H45z"/><path stroke-linecap="round" d="M100 48h46M100 59h46M100 70h38M45 91h102M45 102h102M174 61v40"/><circle fill="#4966f7" cx="123" cy="68" r="32"/><circle fill="#fff" cx="123" cy="68" r="24"/><path fill="#ffb5d4" d="m108 68 10-10 10 12 9-11 5 4-14 17-11-12-5 5z"/><path fill="#4966f7" d="m144 93 8-8 38 32q5 6-1 12t-12 0z"/></g></svg>
+<div class="tabs" aria-label="Explorer sections"><a href="#compare">Compare coverage</a><a href="#review">Review a programme</a><a href="#api">Data &amp; API</a><a href="#method">Method</a></div>
+</div></section>
+<div class="wrap page">
+<noscript>Interactive filters need JavaScript. <a href="api/v1/episodes.json">Download the source records</a> or <a href="https://github.com/levyio/proportionate-journalism">read the project on GitHub</a>.</noscript>
+<section id="compare" class="view">
+<div class="heading"><h2>Coverage explorer</h2><span class="meta" id="edition">Checking the sample…</span></div>
+<form id="filters">
+<div class="line"><label>Country or region<select id="place" name="place" required></select></label>
+<label>Outlet<select id="outlet" name="outlet"></select></label>
+<label>Programme<select id="programme" name="programme"></select></label>
+<label>Look for mentions in<select id="scope" name="scope"><option value="both">Title or description</option><option value="title">Title only</option><option value="summary">Description only</option></select></label></div>
+<details id="more"><summary>More filters &amp; custom regions</summary>
+<div class="line">
+<label>Journalist credit<select id="credit" name="credit"></select></label><label>Medium<select id="medium" name="medium"></select></label>
+<label>From<input type="date" name="from" id="from"></label><label>Through<input type="date" name="to" id="to"></label></div>
+<p class="meta">“The West” counts explicit wording. To test your own definition, add places below. Each episode counts at most once if any selected place appears.</p>
+<div class="combine"><select id="extra" aria-label="Add another place"></select><button class="border" type="button" id="addPlace">Add place</button></div>
+</details>
+<div id="chips"></div>
+<div class="tools"><button id="reset" type="button" class="link">Reset filters</button><button id="share" type="button" class="link">Copy view link</button><button id="csv" type="button" class="link">Download CSV</button><span id="feedback" role="status"></span></div>
+</form>
+<p id="error" role="status"></p>
+<div id="results" hidden>
+<div class="charts">
+<section class="tile countbox"><p id="chosen"></p><h3 id="shareNumber" aria-live="polite"></h3><div id="fraction"></div><div class="squares" aria-hidden="true"></div>
+<div class="subtally" id="tallies"></div></section>
+<section class="tile plot"><div class="heading"><h3>Share of listings</h3><select id="group" aria-label="Group results by"><option value="outlet">By outlet</option><option value="programme">By programme</option><option value="credit">By credit</option></select></div>
+<div id="bars"></div><p class="meta" id="caution"></p></section>
+</div>
+<p class="warning"><strong>These are mentions in listings.</strong> They do not measure airtime, endorsement or audience interest. Dates and publishing schedules differ. A zero applies only to the material sampled. <a href="#method">How we counted</a></p>
+<details class="box"><summary>Which other places appear in these listings?</summary><p class="meta">Select any place to examine it. Each row uses the same filtered sample. Shares can overlap.</p><div id="others"></div></details>
+<section class="ledger"><div class="heading"><h3 id="recordTitle">Source records</h3>
+<select id="which" aria-label="Show source records"><option value="hits">Matching listings</option><option value="all">All sampled listings</option><option value="miss">No match</option></select></div>
+<p class="meta">Short topic labels are ours. Each original listing opens on its publisher’s site or podcast feed. Credits describe the episode, never personal views.</p>
+<div id="records"></div><button class="border" id="showMore" hidden>Show more listings</button></section>
+</div></section>
+<section id="review" class="view" hidden>
+<div class="heading"><h2>Review a programme</h2><span class="badge">Private draft</span></div>
+<p class="lead">What did the programme actually cover? Time a segment or review a story. Distinguish a bad event from critical reporting, and a guest’s views from the journalist’s.</p>
+<p class="note">Records stay in this tab until you close or reload it. Export your work to keep it. Use public sources and omit personal information. Nothing posts automatically.</p>
+<form id="reviewForm" autocomplete="off">
+<fieldset><legend>Source and scope</legend>
+<div class="line trio"><label>Outlet or channel<input name="outlet" required maxlength="140"></label>
+<label>Programme or series<input name="programme" required maxlength="140"></label><label>Medium<select name="medium" required></select></label></div>
+<div class="line duo"><label>Public source URL<input name="source" placeholder="https://" type="url" required maxlength="1500"></label>
+<label>Publication date<input name="date" type="date" required></label>
+<label>Country or community used as home<input name="home" placeholder="Define the intended audience" maxlength="140" required></label>
+<label>Subject being assessed<input name="target" placeholder="A specific place, institution or policy" maxlength="140" required></label></div>
+</fieldset>
+<fieldset><legend>Airtime, if you timed it</legend>
+<p class="meta">Enter both figures or leave both blank. Include zero for a verified absence. Count overlapping intervals once. Use comparable, non-overlapping samples.</p>
+<div class="line duo"><label>Seconds reviewed<input type="number" step="1" min="1" max="86400" name="seconds"></label><label>Seconds on subject<input type="number" step="1" min="0" max="86400" name="target_seconds"></label></div></fieldset>
+<fieldset><legend>What did you observe?</legend>
+<div class="line duo"><label>Domestic or foreign affairs<select name="remit"></select></label><label>Nature of the news<select name="event"></select></label>
+<label>Whose language?<select name="speaker"></select></label><label>Tone towards the subject<select name="tone"></select></label>
+<label>Local culture<select name="culture"></select></label><label>Distinct perspectives presented<select name="voices"></select></label></div>
+<p class="meta">A position needs an argument or reason, beyond a person’s appearance. Two speakers may express one viewpoint. Use “Unclear” when evidence is missing.</p>
+<label>Evidence and uncertainty<textarea name="evidence" required maxlength="600" placeholder="Give timecodes or a paragraph reference. Paraphrase the evidence and note any other interpretation."></textarea></label>
+</fieldset>
+<div class="actions"><button type="submit" class="primary">Add to my review</button><button type="reset" class="border">Reset form</button></div></form>
+<p role="status" id="reviewStatus"></p>
+<section class="ledger"><h3 id="myCount">My reviews</h3><div id="mySummary"></div><div id="myRows"></div>
+<div class="actions"><button class="border" id="export" disabled>Export JSON</button><button class="border" id="import">Import JSON</button><input id="upload" type="file" accept=".json,application/json" hidden></div>
+<p class="meta">Import appends a previously exported review file. Check your evidence before choosing to <a href="https://github.com/levyio/proportionate-journalism/issues/new?template=coverage.md" target="_blank" rel="noopener">propose a public finding</a>.</p></section>
+</section>
+<section id="api" class="view" hidden>
+<h2>Public data &amp; API</h2><p class="lead">Read a versioned snapshot with a standard HTTP GET. No key or account is required. Each address is a static JSON resource. Use the records for your own filtering.</p>
+<div class="box">
+<div class="line duo"><label>Resource<select id="resource"><option value="subjects">Place</option><option value="outlets">Outlet</option><option value="programmes">Programme</option><option value="episodes">All episodes</option><option value="index">API index</option><option value="review_codes">Review codes</option></select></label>
+<label id="argLabel">Selection<select id="arg"></select></label></div>
+<code id="endpoint"></code>
+<div class="actions"><a class="primary" id="openAPI" href="api/v1/index.json" target="_blank" rel="noopener">Open JSON</a><button class="border" id="copyAPI">Copy URL</button><span id="apiState" role="status"></span></div>
+<h3>Response preview</h3><pre id="preview"></pre></div>
+<p><strong>Reading counts</strong> · <code>n</code> is the denominator. <code>title</code> and <code>summary</code> count each field separately. <code>both</code> is the union, with each matching episode counted once. Resolve IDs against the <a href="api/v1/episodes.json">source records</a>.</p>
+<p><a href="https://github.com/levyio/proportionate-journalism/blob/main/API.md">API guide and examples</a> · <a href="api/v1/index.json">Index</a> · <a href="https://github.com/levyio/proportionate-journalism">Code and licences</a></p></section>
+<section id="method" class="view prose" hidden>
+<h2>How to read a comparison</h2>
+<p class="lead">The starting thesis is that publishing the denominator and the choice of baseline makes editorial patterns easier to question.</p>
+<h3>A small, inspectable sample</h3><p>We selected eight distinct episode links per programme from five English-language listings. Feeds can change. The linked records define this sample. The snapshot was compiled on 17 December 2026. Each show has a different schedule. It is a convenience sample, with no claim to represent every broadcast, journalist or country.</p>
+<ul id="archives"></ul>
+<p>We marked explicit place names and selected national adjectives in titles and editorial descriptions, including secondary stories. For example, a title naming only a politician can miss the country mentioned in the description. People’s names, language lists, programme branding, producer credits and image captions do not count as geographic evidence.</p>
+<p>“The West” has no fixed membership here. The literal label is separate from Europe, individual countries and the West Bank. Combine places yourself under More filters. Missing terms can reflect limited indexing, translation or editorial shorthand.</p>
+<h3>Home affairs and pluralism</h3>
+<p>International channels may address several audiences. In a review, define a community before judging what is local. Code facts about an event separately from a journalist’s framing. Distinguish the editorial voice from quoted speech. Which perspectives make a substantive argument? Whose response is missing?</p>
+<p>Compare YouTube uploads separately from recommended views. For fiction, try speaking time or which characters make consequential choices. For government and public-service channels, examine oversight and editorial safeguards alongside dated <a href="https://github.com/levyio/proportionate-journalism/blob/main/funding.csv">funding records</a>. This first AI-assisted coding pass awaits independent verification. A difference in attention alone cannot establish ideology, motives or the public’s preferences.</p>
+<h3>Try two baselines</h3><p>This calculator uses invented values. Change the comparison to see how the conclusion can reverse.</p>
+<div class="note"><div class="line duo">
+<label>Minutes on one subject<input type="number" id="part" min="0" step="any" value="30"></label>
 <label>Total minutes sampled<input type="number" id="whole" min="0" step="any" value="100"></label>
 <label>Peer airtime share (%)<input type="number" id="peer" min="0" max="100" step="any" value="20"></label>
 <label>Share of events (%)<input type="number" id="events" min="0" max="100" step="any" value="45"></label></div>
 <div id="chart"><span id="label0"></span><div class="measure"><span></span></div><span id="label1"></span><div class="measure"><span></span></div><span id="label2"></span><div class="measure"><span></span></div></div>
 <output id="comparison"></output><button class="text" id="default">Restore example</button></div>
-<p>These figures are synthetic. Frequency may differ from severity or public need. A gap does not demonstrate intent, accuracy, ideology or control. Try a second period and see whether the conclusion holds.</p></section>
-<section><h2>What counts as attention?</h2>
-<p>Compare like with like. Newsrooms could be compared on story prominence, minutes, sources quoted or corrections. On YouTube, distinguish uploads from what a recommendation system shows. For a soap opera, consider speaking time and which characters make consequential choices. Keep fiction distinct from news.</p>
-<p>For coverage of countries, majorities or minorities, record uncertainty. Do not assign identity from a name, accent or appearance. Two independent readers can compare their coding of favourable, unfavourable, mixed or unclear treatment.</p>
-<h2>Who pays, and what can we establish?</h2>
-<p>Give ownership and funding their own source record. Check the reporting period, corporate filings, public budgets, financial statements, sponsorship disclosures and any editorial safeguards. Distinguish a state-owned outlet from an independently governed public broadcaster.</p>
-<p>Keep a publisher’s stated position separate from a researcher’s interpretation. Link the evidence, invite corrections and include competing explanations. An undisclosed amount should remain unknown.</p>
-<div class="actions"><a class="primary" href="./#match/journalism">Choose a task</a><a class="border" href="https://github.com/levyio/proportionate-journalism/blob/main/sample.csv">See the sample data</a></div></section>
-<div class="actions"><a href="./#project/journalism">Project and progress</a> · <a href="./#projects">All projects</a> · <a href="https://github.com/levyio/proportionate-journalism/blob/main/README.md">Methods and open questions</a></div>
-</main></body></html>
+<p><a href="https://github.com/levyio/proportionate-journalism/blob/main/METHODS.md">Full method</a> · <a href="https://github.com/levyio/proportionate-journalism/issues/new?template=coverage.md">Report a correction</a> · <a href="https://open-effort.wavy-pig-4131.chatgpt.site/#branch/journalism">Propose another direction</a></p></section>
+</div></main>
+<footer><div class="wrap"><a class="brand" href="https://open-effort.wavy-pig-4131.chatgpt.site/"><img src="mark.svg" width="31" height="31" alt="">Open Effort</a><a href="https://open-effort.wavy-pig-4131.chatgpt.site/progress.html?project=journalism">Live progress</a><a href="https://github.com/levyio/open-effort/issues/12">Discuss and vote</a><a href="https://github.com/levyio/proportionate-journalism">Source on GitHub</a></div></footer>
+</body></html>

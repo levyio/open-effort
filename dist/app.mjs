@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {HUB,GITHUB,API,slug,rank,status,request} from './core.mjs'
+import {HUB,GITHUB,slug,rank,request} from './core.mjs'
+import {pages,projectReport} from './queue.mjs'
 const $=id=>document.getElementById(id)
 const root=GITHUB+HUB, dialog=$('modal'), content=$('inside')
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -14,21 +15,6 @@ const icons={
 }
 const thumb='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10L12 3Q16 1 15 7L14 10H20Q22 10 21 14L19 20Q19 21 16 21L7 20ZM3 10H7V21H3Z"/></svg>'
 let projects=[], totals={}, live=false, category='All', lastFocus, version=0
-const gh=async path=>{
-  const res=await fetch(API+path,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)})
-  if(!res.ok)throw Error('GitHub unavailable')
-  return res.json()
-}
-async function pages(path){
-  let items=[]
-  for(let page=1;page<=10;page++){
-    const batch=await gh(path+(path.includes('?')?'&':'?')+'per_page=100&page='+page)
-    if(!Array.isArray(batch))throw Error('Incomplete response')
-    items=items.concat(batch)
-    if(batch.length<100)return items
-  }
-  throw Error('Review long queues on GitHub')
-}
 async function loadVotes(){
   try{
     const rows=await pages(HUB+'/issues?state=open')
@@ -89,34 +75,26 @@ document.addEventListener('click',e=>{
 })
 const field=(key,label,values)=>'<label>'+label+'<select id="'+key+'">'+values.map(([id,text])=>'<option value="'+id+'">'+text+'</option>').join('')+'</select></label>'
 const link=(address,label)=>'<a href="'+esc(address)+'" rel="noopener noreferrer" target="_blank">'+esc(label)+'</a>'
-async function statuses(p){
-  const items=await pages(p.repo+'/issues?state=all')
-  const prs=items.filter(x=>x.pull_request&&x.state==='open')
-  return Promise.all(p.tasks.map(async ([n,area])=>{
-    const item=items.find(x=>x.number===n&&!x.pull_request)
-    const comments=area!=='compute'&&item?.comments&&item.state==='open'?await pages(p.repo+'/issues/'+n+'/comments'):[]
-    return area==='compute'&&item?.state==='open'?'Parallel batches':status(item,n,prs,p.repo,comments)
-  }))
-}
 function project(p){
   const repo=GITHUB+p.repo, civic=p.id==='democracy'
   show(p.title,`<p class="sub">${esc(p.area)} · ${esc(p.stage)}</p>
     <h3>${esc(p.question)}</h3><p><strong>Starting thesis.</strong> ${esc(p.thesis)}</p>
     <p>${esc(p.alternative)}</p>
-    ${civic?'<div class="actions"><a class="primary" href="democracy.html">Explore the democracy lab</a><a class="border" href="democracy.html#compute">Lend computing time</a></div>':p.id==='journalism'?'<div class="actions"><a class="primary" href="journalism.html">Compare coverage</a></div>':'<p class="sub">Research draft. Independent scientific review is pending.</p>'}
+    ${civic?'<div class="actions"><a class="primary" href="democracy.html">Explore the democracy lab</a><a class="border" href="democracy.html#compute">Lend computing time</a></div>':p.id==='journalism'?'<div class="actions"><a class="primary" href="journalism.html">Compare coverage</a><a class="border" href="journalism.html#api">Data &amp; API</a></div>':'<p class="sub">Research draft. Independent scientific review is pending.</p>'}
     <div class="actions"><button class="primary" data-open="match/${p.id}">Contribute</button>${vote(p)}<button class="text" data-open="branch/${p.id}">Propose a branch</button></div>
     <h3>Progress and open questions</h3><small id="state">Checking GitHub…</small><ul id="tasks"></ul>
     <p>${link(repo+'/blob/main/'+p.proof,'Read the research')} · ${link(ballot(p),'Discuss')} · ${link(repo+'/blob/main/PROGRESS.md','Progress map')} · ${link(repo,'Repository')}</p>
     <details><summary>Who could benefit?</summary><p>${esc(p.benefit)}</p></details>`)
   const ticket=version
-  const list=states=>{
+  const list=rows=>{
     if(version!==ticket)return
-    $('tasks').innerHTML=p.tasks.map(([n,area,m,t],i)=>'<li>'+link(url(p,n),t)+'<br><small>'+esc(area)+' · '+m+' min · '+states[i]+'</small></li>').join('')
+    $('tasks').innerHTML=rows.map(t=>'<li>'+link(url(p,t.number),t.title)+'<br><small>'+esc(t.area)+' · '+t.minutes+' min · '+esc(t.state)+'</small></li>').join('')
   }
-  list(p.tasks.map(()=>'Check issue'))
-  statuses(p).then(states=>{
+  list(p.tasks.map(([number,area,minutes,title])=>({number,area,minutes,title,state:'Checking'})))
+  projectReport(p).then(({tasks,map_sha})=>{
     if(ticket!==version)return
-    list(states);$('state').textContent=states.filter(x=>x==='Closed').length+' of '+states.length+' listed issues closed. Recheck before starting.'
+    list(tasks)
+    $('state').textContent=!map_sha||tasks.some(t=>t.state==='Unverified')?'Some tasks could not be verified. Check GitHub before starting.':tasks.filter(t=>t.state==='Closed').length+' of '+tasks.length+' tracked issues closed. Recheck before starting.'
   }).catch(()=>{if(ticket===version)$('state').textContent='Use the issue links to check current status on GitHub.'})
 }
 function voting(p){
@@ -182,17 +160,19 @@ function match(p){
       return
     }
     if(scheduling){instructions(p,null);return}
+    if(!p&&!live){
+      target.textContent='The public priority order is unavailable. Try again after refreshing the votes, choose a specific project or let your assistant check live priority.'
+      instructions(null,null)
+      return
+    }
     target.textContent='Checking issues and pull requests…'
     let found=null,partial=false
     for(const item of rank(pool,totals)){
       if(ticket!==version)return
-      const fits=([,a,m])=>m<=minutes&&(skill==='any'||skill===a)
-      if(!item.tasks.some(fits))continue
-      try{
-        const states=await statuses(item)
-        const i=item.tasks.findIndex((t,i)=>fits(t)&&['Open','Parallel batches'].includes(states[i]))
-        if(i!==-1){found=[item,item.tasks[i]];break}
-      }catch{partial=true}
+      const {tasks,map_sha}=await projectReport(item)
+      if(!map_sha||tasks.some(t=>t.state==='Unverified'))partial=true
+      const choice=tasks.find(t=>t.minutes<=minutes&&(skill==='any'||skill===t.area)&&['Open','Parallel batches'].includes(t.state))
+      if(choice){found=[item,[choice.number,choice.area,choice.minutes,choice.title]];break}
     }
     if(ticket!==version)return
     if(found){

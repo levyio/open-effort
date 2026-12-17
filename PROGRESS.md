@@ -2,7 +2,7 @@
 
 The directory and the first civic and media inquiries are open for review. [Democracy discussion](https://github.com/levyio/open-effort/issues/7) · [Media discussion](https://github.com/levyio/open-effort/issues/12) · [Parallel computing batches](https://github.com/levyio/rethinking-democracy/issues/5) · [Cross-project selection](PROTOCOL.md). The computing exercise is a separate opt-in queue with independent blocks.
 
-[Open tasks](https://github.com/levyio/open-effort/issues) · [Work in review](https://github.com/levyio/open-effort/pulls) · [Resolved issues](https://github.com/levyio/open-effort/issues?q=is%3Aissue+is%3Aclosed) · [How to join](START.md)
+[Live six-repository report](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html) · [Media explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [Open tasks](https://github.com/levyio/open-effort/issues) · [Work in review](https://github.com/levyio/open-effort/pulls) · [Resolved issues](https://github.com/levyio/open-effort/issues?q=is%3Aissue+is%3Aclosed) · [How to join](START.md)
 
 ## Priorities
 

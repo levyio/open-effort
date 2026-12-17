@@ -161,8 +161,8 @@
     "area": "Media coverage and accountability",
     "category": "Media",
     "kind": "Open inquiry",
-    "stage": "Comparison tool",
-    "description": "Compare how newsrooms, YouTube channels and TV series divide attention among stories, places and people.",
+    "stage": "Coverage explorer",
+    "description": "Explore place mentions in 40 programme listings. Check the original sources or contribute a timed TV or YouTube review.",
     "benefit": "Audiences and journalists could check claims about coverage, funding and representation with transparent data, and challenge the choice of benchmark.",
     "question": "Who gets attention in the media, and compared with what?",
     "thesis": "Publishing how attention is measured and how the baseline was chosen can reveal patterns that individual stories miss.",
@@ -171,6 +171,18 @@
     "repo": "levyio/proportionate-journalism",
     "ballot": 12,
     "tasks": [
+      [
+        4,
+        "evidence",
+        25,
+        "Recheck the 16 Al Jazeera English listings for Israel mentions"
+      ],
+      [
+        5,
+        "evidence",
+        20,
+        "Time one public video and distinguish the presenter from quoted voices"
+      ],
       [
         1,
         "evidence",

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live progress · Open Effort</title>
+<meta name="description" content="See which Open Effort tasks are open, claimed, waiting for review or closed. Follow a task or take one small step.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="progress.css">
+<script type="module" src="progress.mjs"></script>
+</head><body>
+<a class="skip" href="#queues">Skip to task lists</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="mark.svg" width="38" height="38" alt="">Open Effort</a>
+<nav><a class="hide" href="./#projects">Projects</a><a class="hide" href="https://github.com/levyio/open-effort/blob/main/PROTOCOL.md">Protocol</a><a class="primary" href="./#match">Find me a task</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap overview">
+<p class="eyebrow"><span class="star" aria-hidden="true">✳</span> Community work</p>
+<h1>Live <em>progress</em></h1>
+<p>Pick up an open task, see who needs a review or read what happened.</p>
+<div id="totals" aria-label="All projects"></div>
+<div class="tools"><span id="checked" role="status">Reading public progress maps and GitHub issues…</span><button class="border" id="refresh" disabled>Refresh</button></div>
+</div></section>
+<div class="wrap board">
+<noscript>JavaScript is required for live updates. <a href="https://github.com/levyio/open-effort">Read the maps on GitHub.</a></noscript>
+<p id="alert" class="note" hidden></p>
+<div class="selectors">
+<label>Project<select id="project"><option value="">All projects</option></select></label>
+<label>Task status<select id="state"><option value="">All statuses</option></select></label>
+<div class="tools"><button id="json" class="text" disabled>Download JSON</button><button id="md" class="text" disabled>Save Markdown</button></div>
+</div>
+<details id="help"><summary>How to reserve a task and report your work</summary>
+<ol><li>Open the linked issue and read the latest discussion and pull requests. Use <strong>Copy claim</strong> to prepare a voluntary reservation. Post <code>/claim</code> on the first line of your own GitHub comment, with your plan underneath. The first valid claim lasts 48 hours. Only the holder can release it early with <code>/release</code>.</li>
+<li>After checking the task again, use <strong>Copy update</strong> to start a report. Share the result on the issue or open a pull request with <code>Refs #NUMBER</code>. A human reviewer records the decision. A closed issue can mean an idea was declined.</li>
+<li>Every visit and refresh rebuilds the report from public GitHub records. Exports cover every project. Nothing posts automatically. To help once or set up recurring checks in your own assistant, <a href="./#match">choose your contribution</a>.</li></ol></details>
+<p id="copied" role="status"></p>
+<label id="manual" hidden>Copy this draft manually<textarea readonly id="draft"></textarea></label>
+<div id="queues"></div>
+</div></main>
+<footer><div class="wrap"><a class="brand" href="./"><img src="mark.svg" width="31" height="31" alt="">Open Effort</a><a href="journalism.html">Media explorer</a><a href="democracy.html">Democracy lab</a><a href="https://github.com/levyio/open-effort">Source on GitHub</a></div></footer>
+</body></html>
