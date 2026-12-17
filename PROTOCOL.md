@@ -32,7 +32,7 @@ A finding can matter even when it receives no votes. Look for overlooked work by
 
 ## Shared progress
 
-[Open the report](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html). The dashboard checks each public progress map on main, then reads issue states, open pull requests and claim comments. Every page load and manual refresh generates a dated report. Export all projects as JSON or Markdown. The directory itself has a separate maintenance queue. The parallel exercise has its own block ledger. No automatic status post or personal schedule is created by a visit.
+[Open the report](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html). The dashboard resolves the current main commit, reads the map by that exact revision and links to it in the report. It checks issue states, open pull requests and claim comments separately. If the branch or its map cannot be resolved, tasks stay unverified. Every page load and manual refresh generates a dated report. Export all projects as JSON or Markdown. The directory itself has a separate maintenance queue. The parallel exercise has its own block ledger. No automatic status post or personal schedule is created by a visit.
 
 Use the issue link before contributing. For an optional public 48-hour reservation, publish `/claim` on a line of its own at the top of a new comment. The first active claim wins. Only that account may release early with `/release`. Edits change effective time and overlapping claims do not queue. Check again before posting. The copy buttons only prepare text. Private drafts are welcome.
 

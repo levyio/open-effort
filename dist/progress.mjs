@@ -60,6 +60,7 @@ function render(){
     if(!tasks.length&&state)continue
     const section=el('article'),head=el('div','','heading'),links=el('div','','tools')
     links.append(link('Progress map',p.map_url),link('Pull requests',GITHUB+p.repo+'/pulls'))
+    if(p.revision)links.append(link('Revision '+p.revision.slice(0,7),GITHUB+p.repo+'/blob/'+p.revision+'/PROGRESS.md'))
     if(p.id!=='directory')links.append(link('Help out','./#match/'+p.id))
     else links.append(link('Help out',GITHUB+p.repo+'/blob/main/START.md'))
     head.append(el('h2',p.title),links)

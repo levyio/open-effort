@@ -41,10 +41,14 @@ function taskRow(repo,[number,area,minutes,title],state='Unverified',updated=nul
 }
 export async function projectReport(project,fetcher=gh){
   const {id,title,repo}=project
-  let tasks=project.tasks, map_sha=null
+  let tasks=project.tasks, map_sha=null, revision=null
   const map_url=GITHUB+repo+'/blob/main/PROGRESS.md'
   try{
-    const payload=await fetcher(repo+'/contents/PROGRESS.md?ref=main')
+    const branch=await fetcher(repo+'/branches/main')
+    const sha=branch.commit?.sha
+    if(!/^[a-f0-9]{40}$/.test(sha))throw Error('Missing revision')
+    revision=sha
+    const payload=await fetcher(repo+'/contents/PROGRESS.md?ref='+revision)
     if(payload.encoding!=='base64'||!/^[a-f0-9]{40}$/.test(payload.sha))throw Error('Missing map')
     const md=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(payload.content),ch=>ch.charCodeAt(0)))
     const rows=readMap(md,repo)
@@ -54,7 +58,7 @@ export async function projectReport(project,fetcher=gh){
     }
     tasks=rows
     map_sha=payload.sha
-    const items=await pages(repo+'/issues?state=all',fetcher)
+    const items=await pages(repo+'/issues?state=all&sort=updated&direction=desc',fetcher)
     const prs=items.filter(x=>x.pull_request&&x.state==='open')
     const results=await Promise.all(tasks.map(async t=>{
       const [n,area]=t
@@ -66,9 +70,9 @@ export async function projectReport(project,fetcher=gh){
         return taskRow(repo,t,state,issue?.updated_at||null)
       }catch{return taskRow(repo,t)}
     }))
-    return {id,title,repo,map_url,map_sha,tasks:results}
+    return {id,title,repo,map_url,map_sha,revision,tasks:results}
   }catch{
-    return {id,title,repo,map_url,map_sha,tasks:tasks.map(t=>taskRow(repo,t))}
+    return {id,title,repo,map_url,map_sha,revision,tasks:tasks.map(t=>taskRow(repo,t))}
   }
 }
 export const states=['Open','Claimed','In review','On hold','Closed','Parallel batches','Unverified']
@@ -85,6 +89,7 @@ export function markdown(data){
     'Issue states refer to the tracked work. A closure alone does not establish a research outcome.']
   for(const p of data.projects){
     lines.push('','## ['+p.title+']('+p.map_url+')','')
+    if(p.revision)lines.push('Map revision · '+p.revision,'')
     for(const t of p.tasks){
       const title=t.title.replace(/[\\\[\]<>*_`~]/g,'\\$&')
       lines.push('- '+t.state+' · [#'+t.number+']('+t.url+') · '+title+' ('+t.minutes+' min)')

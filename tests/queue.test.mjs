@@ -7,6 +7,7 @@ const catalog=JSON.parse(readFileSync(new URL('../dist/projects.json',import.met
 const project=catalog[0]
 const row=(p,n,title='Check the result')=>'| [#'+n+'](https://github.com/'+p.repo+'/issues/'+n+') | evidence | 15 | '+title+' |'
 const map=text=>({content:Buffer.from(text).toString('base64'),encoding:'base64',sha:'1'.repeat(40)})
+const branch={commit:{sha:"2".repeat(40)}}
 const issue=n=>({number:n,state:'open',assignees:[],labels:[],comments:0})
 test('live maps must be valid and point to the listed repository',()=>{
   const r=row(project,9,'Vérifier')
@@ -20,6 +21,7 @@ test('current data supersedes cached tasks and recognises claims, open reviews a
   const md=[7,8,9,10,11,12].map(n=>row(project,n)).join('\n')
   const claim={body:'/claim\nMy test',updated_at:new Date().toISOString(),id:1,user:{id:5}}
   const response=await projectReport(project,async path=>{
+    if(path.endsWith("/branches/main"))return branch
     if(path.includes('/contents/'))return map(md)
     if(path.includes('/comments'))return [claim]
     return [issue(7),{...issue(8),comments:1},issue(9),{...issue(10),state:'closed'},
@@ -34,6 +36,7 @@ test('unavailable maps, comment failures and missing tasks do not return availab
   assert.equal(data.counts.Unverified,[...catalog,directory].flatMap(p=>p.tasks).length)
   assert.match(markdown(data),/Partial report/)
   const comments=await projectReport(project,async path=>{
+    if(path.endsWith("/branches/main"))return branch
     if(path.includes('contents/'))return map(row(project,7))
     if(path.includes('comments'))throw Error()
     return [{...issue(7),comments:1}]
@@ -42,7 +45,7 @@ test('unavailable maps, comment failures and missing tasks do not return availab
 })
 test('parallel work stays outside the ordinary claims queue',async()=>{
   const demo=catalog.find(p=>p.id==='democracy')
-  const response=await projectReport(demo,async path=>path.includes('contents/')?
+  const response=await projectReport(demo,async path=>path.endsWith('/branches/main')?branch:path.includes('contents/')?
     map(row(demo,1)+'\n[Compute](https://github.com/'+demo.repo+'/issues/5)'):[issue(1),issue(5)])
   assert.deepEqual(response.tasks.map(t=>t.state),['Open','Parallel batches'])
 })
@@ -51,4 +54,18 @@ test('paginated data includes later results and fails closed on overly long list
   assert.equal(result.length,101)
   assert.equal(result[100],2)
   await assert.rejects(pages('test',async()=>Array(100).fill(1)))
+})
+test('the map is read at the advertised commit and a missing revision stops matching',async()=>{
+  const requested=[]
+  const result=await projectReport(project,async path=>{
+    requested.push(path)
+    if(path.endsWith('/branches/main'))return branch
+    if(path.includes('/contents/'))return map(row(project,7))
+    return [issue(7)]
+  })
+  assert.equal(requested[1],project.repo+'/contents/PROGRESS.md?ref='+branch.commit.sha)
+  assert.equal(result.revision,branch.commit.sha)
+  const missing=await projectReport(project,async()=>({commit:{sha:'wrong'}}))
+  assert.equal(missing.revision,null)
+  assert.ok(missing.tasks.every(t=>t.state==='Unverified'))
 })
