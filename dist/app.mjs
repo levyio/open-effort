@@ -8,13 +8,7 @@ const root=GITHUB+HUB, dialog=$('modal'), content=$('inside')
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const url=(p,n)=>p.source||GITHUB+p.repo+'/issues/'+n
 const ballot=p=>root+'/issues/'+p.ballot
-const icons={
- journalism:'<path d="M7 6H35V37Q35 42 39 42H10Q5 42 5 37V6ZM35 15H43V37Q43 42 39 42" fill="#fff"/><path d="M11 13H29M11 19H17V26H11ZM22 19H29M22 25H29M11 33H29"/>',
- glasses:'<circle cx="13" cy="27" r="9"/><circle cx="35" cy="27" r="9"/><path d="M22 25Q24 22 26 25M4 26L9 12Q10 10 14 11M44 26L39 12Q38 10 34 11M10 26L14 22M32 26L36 22"/>',
- democracy:'<path d="M6 7H34Q39 7 39 12V27Q39 31 34 31H18L10 38V31H8Q4 31 4 27V11Q4 7 6 7Z" fill="#fff"/><path d="M16 19L20 23L28 14M21 36H33L40 42V36Q44 36 44 31V18"/>',
- retina:'<path d="M2 24Q24 -7 46 24Q24 55 2 24Z" fill="white"/><circle cx="24" cy="24" r="10" fill="#6bccab"/><circle cx="24" cy="24" r="4" fill="currentColor"/><path d="M24 7V2M13 10L10 6M35 10L38 6"/>',
- hearing:'<path d="M8 19C8 2 34 -2 35 16C36 27 26 27 25 36C24 46 11 46 10 37M14 19C14 9 28 7 28 17C28 25 19 24 20 33M15 20Q22 21 18 27M40 11Q46 18 40 25"/>'
-}
+import {icons} from './project-icons.mjs'
 const thumb='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10L12 3Q16 1 15 7L14 10H20Q22 10 21 14L19 20Q19 21 16 21L7 20ZM3 10H7V21H3Z"/></svg>'
 let config={}, projects=[], totals={}, live=false, category='All', lastFocus, version=0
 async function loadVotes(){
@@ -48,11 +42,11 @@ function vote(p){
 function render(){
   const q=$('query').value.toLowerCase().trim()
   const items=rank(projects,totals,$('order').value).filter(p=>(category==='All'||p.category===category)&&
-    [p.title,p.area,p.category,p.description,p.question,p.repo,...p.tasks.flat()].join(' ').toLowerCase().includes(q))
+    [p.title,p.solution||'',p.area,p.category,p.description,p.question,p.repo,...p.tasks.flat()].join(' ').toLowerCase().includes(q))
   $('amount').textContent=items.length
   $('list').innerHTML=items.map(p=>`<article class="card">
    <div class="row"><div class="art ${p.id}"><svg aria-hidden="true" viewBox="0 0 48 48">${icons[p.id]||icons.democracy}</svg></div>
-   <div><small>${esc(p.category)} · ${esc(p.stage)}</small><h3><a href="#project/${p.id}">${esc(p.title)}</a></h3></div></div>
+   <div><small>${esc(p.category)} · ${esc(p.stage)}</small><h3><a href="#project/${p.id}">${esc(p.title)}</a></h3>${p.solution?'<p class="solution">'+esc(p.solution)+'</p>':''}</div></div>
    <p>${esc(p.description)}</p><div class="project-links"><a href="chat.html?room=${p.id}">Chat</a> · <a href="portable.html?project=${p.id}">AI task</a></div><div class="foot">${vote(p)}<small>From ${Math.min(...p.tasks.map(t=>t[2]))} min</small>
    <a class="primary" aria-label="Explore ${esc(p.title)}" href="#project/${p.id}">Explore project</a></div>
    </article>`).join('') || '<p class="empty">No matching projects. <button class="link" id="reset">Clear filters</button> or <button class="link" data-open="nominate">nominate a project</button>.</p>'
@@ -71,7 +65,7 @@ function show(title,html){
   $('modalTitle').focus();dialog.scrollTop=0
 }
 function hide(){
-  if(location.hash&&location.hash!=='#projects')history.replaceState(null,'',location.pathname+location.search)
+  if(location.hash&&location.hash!=='#projects')history.replaceState(null,'',location.pathname+location.search+'#explore')
   dialog.close();version++;lastFocus?.focus()
 }
 $('close').onclick=hide
@@ -85,10 +79,11 @@ const field=(key,label,values)=>'<label>'+label+'<select id="'+key+'">'+values.m
 const link=(address,label)=>'<a href="'+esc(address)+'" rel="noopener noreferrer" target="_blank">'+esc(label)+'</a>'
 function project(p){
   const repo=p.source||GITHUB+p.repo, civic=p.id==='democracy'
-  show(p.title,`<p class="sub">${esc(p.area)} · ${esc(p.stage)}</p>
+  show(p.title,`<p class="sub">${esc(p.solution||p.area)} · ${esc(p.stage)}</p>
     <h3>${esc(p.question)}</h3><p><strong>Starting thesis.</strong> ${esc(p.thesis)}</p>
     <p>${esc(p.alternative)}</p>
     ${civic?'<div class="actions"><a class="primary" href="democracy.html">Explore the democracy lab</a><a class="border" href="democracy.html#compute">Lend computing time</a><a class="border" href="join.html?mode=computer">Share a calculation</a></div>':p.id==='journalism'?'<div class="actions"><a class="primary" href="journalism.html">Compare coverage</a><a class="border" href="join.html">Check one source</a><a class="border" href="journalism.html#api">Data &amp; API</a></div>':'<p class="sub">Research draft. Independent scientific review is pending.</p>'}
+    ${p.id==='glasses'?'<p><a href="reading.html">Try the reading simulation</a> · '+link(repo+'/blob/main/BUILD.md','Run it yourself')+'</p>':''}
     <div class="actions"><button class="primary" data-open="match/${p.id}">Contribute</button>${vote(p)}<button class="text" data-open="branch/${p.id}">Propose a branch</button></div>
     <p><a href="chat.html?room=${p.id}">Project chat</a> · <a href="portable.html?project=${p.id}">AGENTS.md and AI tasks</a></p>
     <h3>Progress and open questions</h3><small id="state">Checking GitHub…</small><ul id="tasks"></ul>
@@ -239,7 +234,7 @@ function route(){
   else if(name==='project'&&item)project(item)
   else if(name==='vote'&&item)voting(item)
   else if(name==='nominate'||(name==='branch'&&item))nominate(item)
-  else if(dialog.open)hide()
+  else if(dialog.open){if(name==='start'||!name){dialog.close();version++}else hide()}
 }
 try{
   ;[projects,config]=await Promise.all([catalogue(),instance()])

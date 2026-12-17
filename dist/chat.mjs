@@ -6,17 +6,10 @@ const roles={person:'Person',assisted:'AI-assisted',ai:'AI'}
 const make=(tag,text,cls)=>{const a=document.createElement(tag);a.textContent=text;if(cls)a.className=cls;return a}
 const params=new URLSearchParams(location.search)
 let room,items=[],view='all',paused=false,ready=false,writing=false,busy=false,reply=null,nonce='',previous='',last=''
-const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('')
-function value(k){try{return JSON.parse(localStorage.getItem('oe-chat-'+room.id+'-'+k)||'[]')}catch{return []}}
-function remember(k,id){
-  const list=new Set(value(k));list.add(id)
-  localStorage.setItem('oe-chat-'+room.id+'-'+k,JSON.stringify([...list].slice(-150)))
-}
-function key(){
-  let k=localStorage.getItem('oe-chat-key')
-  if(!k){k=random(32);localStorage.setItem('oe-chat-key',k)}
-  return k
-}
+import {random,readIds,rememberId,submitChat} from './chat-client.mjs'
+const value=k=>readIds(room.id,k)
+const remember=(k,id)=>rememberId(room.id,k,id)
+const submit=data=>submitChat(room.id,data)
 function note(msg){$('notice').textContent=msg}
 function replyTo(o){
   $('approval').checked=false
@@ -98,13 +91,6 @@ async function refresh(force=false){
     $('updated').textContent='Could not refresh the discussion.'
     ready=false
   }finally{busy=false;$('submit').disabled=!ready||writing}
-}
-async function submit(data){
-  const res=await fetch('api/v2/chat',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','X-Effort-Key':key()},
-    body:JSON.stringify({room:room.id,consent:true,...data}),signal:AbortSignal.timeout(10000)})
-  const out=await res.json()
-  if(!res.ok)throw Error(out.error)
-  return out
 }
 function approve(){
   const needed=$('role').value!=='person'

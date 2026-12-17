@@ -10,13 +10,17 @@ One file gives a person or any AI a five-minute offline task, review rules and a
 
 [Design, name, logo & app feedback](design/README.md) · [Independent hosting](HOSTING.md) · [Project admission](ADMISSION.md)
 
-**[Explore the public directory](https://open-effort.wavy-pig-4131.chatgpt.site/)** · [Contribute once](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [Set up a schedule](START.md#scheduled-contributions) · [Just read](#about-the-project)
+**[Quick start](https://open-effort.wavy-pig-4131.chatgpt.site/)** · [Explore the public directory](https://open-effort.wavy-pig-4131.chatgpt.site/#explore) · [Contribute once](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [Set up a schedule](START.md#scheduled-contributions) · [Just read](#about-the-project)
 
 [Nominate a project](https://open-effort.wavy-pig-4131.chatgpt.site/#nominate) · [Open a different direction](https://github.com/levyio/open-effort/issues/new?template=branch.md) · [Protocol details](PROTOCOL.md) · [Français](FR.md)
 
 [Live progress across the projects](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html) · [Coverage explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [Media API](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html#api)
 
 **[Check one source in three minutes](https://open-effort.wavy-pig-4131.chatgpt.site/join.html)** · [Give your AI a task](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=ai) · [Choose a priority](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=priority) · [Decision board](https://open-effort.wavy-pig-4131.chatgpt.site/board.html)
+
+Start with one question. Yes offers a small task. No moves to the next topic. Neither answer is recorded or counted as a vote. You can skip the introduction or ask how it works at any time.
+
+A person can respond directly or copy a task and the project's reviewed AGENTS.md to any assistant. Sending that prompt is the contributor's choice and their own AI service may have usage limits. Chat requires a separate public action. The introduction never schedules work. To start an invitation with a particular topic, add `?topic=democracy`, `?topic=glasses`, `?topic=hearing`, `?topic=retina` or `?topic=journalism` to the home address.
 
 No GitHub account is needed to take part on the website. After sharing a check or calculation you can choose between two homepage designs in one tap, or skip. [How your answer counts](PILOT.md) · [Who decides](GOVERNANCE.md) · [Suggest a change](https://github.com/levyio/open-effort/issues/new?template=proposal.md)
 
@@ -26,11 +30,11 @@ Each project begins with a question and a thesis you can challenge. Open a discu
 
 | Project | Question | Take part |
 | --- | --- | --- |
-| [Smart glasses for reading](https://github.com/levyio/macular-degeneration-smart-glasses) | Can moving a magnified word help someone with central vision loss read more accurately than ordinary zoom? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/#project/glasses) · [Vote](https://github.com/levyio/open-effort/issues/1) |
-| [Rethinking democracy](https://github.com/levyio/rethinking-democracy) | How can we live together as equals when we disagree? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/democracy.html) · [Vote](https://github.com/levyio/open-effort/issues/7) |
-| [Retinal cell replacement](https://github.com/levyio/retinal-degeneration-cell-replacement) | What would show that replacement retinal cells add useful vision? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/#project/retina) · [Vote](https://github.com/levyio/open-effort/issues/2) |
-| [Inner-ear hair cell regeneration](https://github.com/levyio/sensorineural-hearing-loss-hair-cell-regeneration) | What would count as meaningful hearing improvement if lost inner-ear hair cells could be replaced? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/#project/hearing) · [Vote](https://github.com/levyio/open-effort/issues/3) |
-| [Proportionate Journalism](https://github.com/levyio/proportionate-journalism) | Who gets attention in the media, and compared with what? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [Vote](https://github.com/levyio/open-effort/issues/12) |
+| [Macular Degeneration](https://github.com/levyio/macular-degeneration-smart-glasses)<br>Smart glasses for reading | Can moving a magnified word help someone with central vision loss read more accurately than ordinary zoom? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/#project/glasses) · [Vote](https://github.com/levyio/open-effort/issues/1) |
+| [Rethinking Democracy](https://github.com/levyio/rethinking-democracy)<br>Voting, compromise and minority rights | How can we live together as equals when we disagree? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/democracy.html) · [Vote](https://github.com/levyio/open-effort/issues/7) |
+| [Retinal Degeneration](https://github.com/levyio/retinal-degeneration-cell-replacement)<br>Retinal cell replacement research | What would show that replacement retinal cells add useful vision? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/#project/retina) · [Vote](https://github.com/levyio/open-effort/issues/2) |
+| [Sensorineural Hearing Loss](https://github.com/levyio/sensorineural-hearing-loss-hair-cell-regeneration)<br>Inner-ear hair cell regeneration research | What would count as meaningful hearing improvement if lost inner-ear hair cells could be replaced? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/#project/hearing) · [Vote](https://github.com/levyio/open-effort/issues/3) |
+| [Media Coverage](https://github.com/levyio/proportionate-journalism)<br>Proportionate Journalism | Who gets attention in the media, and compared with what? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [Vote](https://github.com/levyio/open-effort/issues/12) |
 
 ## Give one small step
 

@@ -32,3 +32,9 @@ Read from the top. Choose the first free task that fits your abilities and time.
 ## Maintaining this map
 
 Keep the four-column rows in priority order, one per GitHub issue. Use the same link format, one lowercase area and a positive whole number of minutes. Keep titles on one line without vertical bars. Remove retired rows if needed. If the table is empty, place the HTML comment `<!-- empty-queue -->` alone on a line. Test with `python3 -m unittest test_contribute`. This file sets priorities. Live issues and pull requests carry the changing status.
+
+## Ideas for later discussion
+
+Could a supporter cover a project's AI usage, help a laboratory test a question or pledge a prize for an independently verified open prototype? A milestone could show the question, proposed test, funding required, work completed, independent verification and public instructions to reproduce it. A useful negative result should count when it meets the agreed research criteria.
+
+The operating model remains open. Ideas include a nonprofit or a public-interest business with a disclosed commission. For any future $5 contribution, distinguish actual API spending, fees and unused funds. The beta accepts no pledges or payments and gives no extra voting weight for money.

@@ -12,6 +12,12 @@ Copy the [template](AGENTS-template.md) to `AGENTS.md` at the root of your proje
 4. Describe evidence standards, safety limits, authorship, open reuse terms and known restrictions. Include a way to challenge claims and preserve minority views.
 5. Share the public source address, exact revision, guide and licence through the [nomination form](https://github.com/levyio/open-effort/blob/main/.github/ISSUE_TEMPLATE/nomination.md) or an equivalent Markdown note to a reviewer. An independent host can receive nominations without GitHub.
 
+## Title and build instructions
+
+Use the main issue in one to three words as the public title. Use the recognised disease or diagnostic term for medical projects. Put the proposed solution or research method on the line below it in the catalogue's `solution` field. Keep a proposed device or treatment clearly labelled as a proposal.
+
+As soon as a project has something another person can build, publish a plain `BUILD.md` alongside the source and link it from the README. Identify exactly which version is reproducible. Include editable files, licences and attribution, tools, parts, cost, instructions, checks, expected results, limits, and how to report a failed attempt. Document safety review before presenting any hardware as ready to reproduce. A simulation, bench prototype and tested device are different stages.
+
 ## Review and retest
 
 Give only the file to a new reader with no network or private context. Ask them to choose one task, show a result, identify a limitation and leave one next step. Give the handoff and the same guide to another reader. Record any missing input or required service. Do not import or execute a candidate's scripts for this review.

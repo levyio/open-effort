@@ -6,24 +6,46 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/json" href="open-effort.json">
-<link rel="stylesheet" href="community.css"><script type="module" src="app.mjs"></script>
+<link rel="stylesheet" href="community.css"><link rel="stylesheet" href="welcome.css">
+<script type="module" src="welcome.mjs"></script>
 </head><body>
+<div id="welcomeFlow">
+  <header class="invite-bar wrap">
+    <a class="brand" href="#start"><img src="mark.svg" width="38" height="38" alt="">Open Effort</a>
+    <a href="#projects" class="pass" id="skipIntro">Skip to projects</a>
+  </header>
+  <main class="stage">
+    <div id="step">
+      <img class="planet" src="world.svg" alt="" width="510" height="350" fetchpriority="high">
+      <h1 tabindex="-1">Got a minute for the <em>world?</em></h1>
+      <div class="responses"><a class="primary" id="begin" href="join.html">Begin</a></div>
+    </div>
+    <p id="welcomeStatus" role="status"></p>
+    <div class="quiet"><button id="previous" hidden>Back</button><button id="explain" hidden>How it works</button></div>
+  </main>
+  <dialog id="aboutIntro" aria-labelledby="aboutTitle">
+    <form method="dialog">
+      <h2 id="aboutTitle">How it works</h2>
+      <p>Open Effort brings people and their AI together to work on public questions.</p>
+      <p>Say yes to a topic, then answer one question or copy a small task into your AI.</p>
+      <p>Your choices stay on this page. You decide what to share.</p>
+      <div class="responses"><button class="primary" autofocus>Continue</button><a href="#explore">Explore projects</a></div>
+    </form>
+  </dialog>
+  <noscript><p class="wrap">Read <a href="AGENTS.md">the guide</a> or <a href="https://github.com/levyio/open-effort">browse the projects</a>.</p></noscript>
+</div>
+<div id="explore" hidden>
 <a class="skip" href="#projects">Skip to projects</a>
 <header><div class="wrap bar">
-<a class="brand" href="./"><img src="mark.svg" width="38" height="38" alt="">Open Effort</a>
+<a class="brand" href="#start"><img src="mark.svg" width="38" height="38" alt="">Open Effort</a>
 <nav><a class="hide" href="#projects">Projects</a><a class="hide" href="chat.html">Chat</a><a class="hide" href="design.html">Design &amp; feedback</a><a class="hide" href="board.html">Decisions</a>
 <a class="border" href="#nominate"><span aria-hidden="true">＋</span> Nominate a project</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap intro">
-<div class="copy">
-<p class="eyebrow"><span class="star" aria-hidden="true">✳</span> Open research · Beta</p>
-<h1>Small efforts.<br><em>Shared progress.</em></h1>
-<p>Check one source, lend your computer or give your AI a task. Decide together which questions deserve attention.</p>
-<div class="actions"><a class="primary" href="join.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3 Q11 12 20 13 Q11 14 10 23 Q9 14 0 13 Q9 12 10 3M19 0Q19 5 24 5Q19 5 19 10Q19 5 14 5Q19 5 19 0"/></svg>Contribute</a><a class="text" href="#match">Find me a task</a><a class="text" href="chat.html?room=directory&amp;kind=design">Give feedback</a></div>
+<div class="wrap quickbar">
+<h1 tabindex="-1">Choose a <em>project.</em></h1>
+<div><a href="#start">Quick start</a><a href="#match">Find me a task</a><a class="primary" href="join.html">Contribute</a></div>
 </div>
-<img class="hero-art" alt="" src="world.svg" width="510" height="350">
-</div></section>
 <section class="activity" aria-label="Community activity">
 <div class="wrap"><div class="statgrid">
 <div><strong id="commitCount">—</strong><span>Commits</span></div>
@@ -38,7 +60,7 @@
 <p>Most non-merge commits on the default branches. Each commit counts once. Badges use linked public user accounts, share ties and reset at midnight UTC, on Monday and on the first of each month. These counts include project setup. They cannot measure impact or identify unique people. Other contributions count separately. Badges confer no extra votes.</p>
 <p>Shared checks count submitted source reviews and calculations. Time and tokens are voluntary, unverified figures. <span id="usageSource"></span></p></details>
 </div></section>
-<div class="jumpbar"><div class="wrap"><a href="portable.html">AI &amp; offline</a><a href="join.html?mode=computer">Lend computing time</a><a href="join.html?mode=priority">Community priorities</a><a href="progress.html">Live progress</a><a href="chat.html">Project chats</a><a href="design.html">Design beta</a><a href="join.html?lang=fr" lang="fr">Français</a></div></div>
+<div class="jumpbar"><div class="wrap"><a href="portable.html">AI &amp; offline</a><a href="join.html?mode=computer">Lend computing time</a><a href="join.html?mode=priority">Community priorities</a><a href="progress.html">Live progress</a><a href="chat.html">Project chats</a><a href="design.html">Design beta</a><a href="chat.html?room=directory&amp;kind=design">Give feedback</a><a href="join.html?lang=fr" lang="fr">Français</a></div></div>
 <section class="wrap directory" id="projects">
 <div class="toolbar"><h2>Explore projects <span id="amount"></span></h2>
 <div class="filters"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search projects" aria-label="Search projects"></label>
@@ -48,6 +70,7 @@
 <noscript>View the <a href="https://github.com/levyio/open-effort">public directory on GitHub</a> or <a href="democracy.html">read the democracy proposal</a>.</noscript>
 </section>
 </main>
-<p id="hostingNote" class="wrap hostnote"></p><footer><div class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="" width="31" height="31">Open Effort</a><a href="progress.html">Live progress</a><a href="#guide">Voting &amp; criteria</a><a href="AGENTS.md">AGENTS.md</a><a href="https://github.com/levyio/open-effort">Source on GitHub</a></div></footer>
+<p id="hostingNote" class="wrap hostnote"></p><footer><div class="wrap"><a class="brand" href="#start"><img src="mark.svg" alt="" width="31" height="31">Open Effort</a><a href="progress.html">Live progress</a><a href="#guide">Voting &amp; criteria</a><a href="AGENTS.md">AGENTS.md</a><a href="https://github.com/levyio/open-effort">Source on GitHub</a></div></footer>
 <dialog id="modal" aria-labelledby="modalTitle"><div id="inside"></div><button id="close" aria-label="Close dialog">×</button></dialog>
+</div>
 </body></html>

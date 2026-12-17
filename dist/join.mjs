@@ -26,7 +26,7 @@ const tr={
   withdraw:t('Withdraw','Retirer'),copy:t('Copy link','Copier le lien'),
   failed:t('Live data is unavailable. Try again later.','Les données sont indisponibles. Réessayez plus tard.')
 }
-const names={glasses:'Lunettes de lecture',democracy:'Repenser la démocratie',journalism:'Proportionnalité des médias',hearing:'Régénération des cellules auditives',retina:'Remplacement des cellules rétiniennes'}
+const names={glasses:'Dégénérescence maculaire',democracy:'Repenser la démocratie',journalism:'Couverture médiatique',hearing:'Surdité neurosensorielle',retina:'Dégénérescence rétinienne'}
 const title=p=>lang==='fr'?names[p.id]||p.title:p.title
 const icons={
  source:'M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm5-2 6 6M7 10l2 2 4-4',

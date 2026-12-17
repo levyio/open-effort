@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading window | Fenêtre de lecture</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:1.15rem;max-width:45rem;background:#fff;color:#112c36;font:1.12rem/1.5 system-ui,sans-serif}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:1.5rem 0 .4rem}
+h1,p{overflow-wrap:anywhere}
+header{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+small{font-size:1rem;font-weight:650;color:#135957}
+fieldset{padding:0;margin:1.2rem 0;border:none;min-width:0}
+legend,label{font-weight:bold;padding:0 0 .35rem;display:block}
+.options{display:flex;gap:.5rem;flex-wrap:wrap}
+button,select{min-height:48px;padding:.5rem .85rem;font:inherit;color:inherit;background:#fff;border:2px solid #18535a;border-radius:.4rem;max-width:100%}
+button{cursor:pointer}select{width:100%;text-overflow:ellipsis}
+button[aria-pressed=true]{color:white;background:#064d4c;font-weight:bold}
+:focus-visible{outline:4px solid #b34508;outline-offset:3px}
+svg{display:block;width:100%;height:auto;max-height:22rem}
+output{display:block;background:#e6f4f1;color:#102f36;font-weight:650;padding:.9rem 1rem;margin-top:.7rem;border-left:5px solid #13726b}
+details{margin-top:1.2rem}summary{cursor:pointer;font-weight:bold}
+@media (prefers-color-scheme:dark){body,button,select{background:#0f232a;color:#eff8f8}small{color:#8ee9dc}button,select{border-color:#a1dbd6}button[aria-pressed=true]{background:#99efe1;color:#071d20}:focus-visible{outline-color:#fea07f}}
+</style>
+<body>
+<header><small id="tag">Optical concept · artificial maps</small><button id="language" type="button" lang="fr">Français</button></header>
+<main>
+<h1 id="heading">Move a word around a blind area</h1>
+<p id="intro">Compare positions of the same word. Stripes mark areas excluded by this model. This illustrates geometry only and cannot predict how someone sees.</p>
+<noscript>JavaScript is required for interaction. See MODEL.md for all four examples. Les quatre exemples sont décrits dans MODEL.md.</noscript>
+<label for="map" id="mapLabel">Example map</label>
+<select id="map">
+<option value="0">One central area</option>
+<option value="1" selected>Central and upper areas</option>
+<option value="2">Larger central area</option>
+<option value="3">Widest central area</option>
+</select>
+<fieldset>
+<legend id="posLabel">Position at 3× zoom or automatic placement</legend>
+<div class="options">
+<button type="button" data-choice="0" aria-pressed="false">Centre</button>
+<button type="button" data-choice="6" aria-pressed="false">Above</button>
+<button type="button" data-choice="-6" aria-pressed="false">Below</button>
+<button type="button" data-choice="auto" aria-pressed="true">Auto</button>
+</div>
+</fieldset>
+<svg viewBox="-180 -153 360 306" aria-hidden="true">
+<defs>
+<pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse">
+<rect width="7" height="7" fill="#ffead5"/>
+<path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#98421e" stroke-width="1.3"/>
+</pattern>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="#c3d6d5"/></pattern>
+</defs>
+<rect x="-180" y="-153" width="360" height="306" rx="8" fill="#f3f8f6"/>
+<rect x="-180" y="-153" width="360" height="306" fill="url(#grid)"/>
+<path d="M-180 0H180 M0 -153V153" stroke="#6b9193"/>
+<g id="copy">
+<rect x="-36" y="-9" width="72" height="18" rx="1" fill="#102c3c"/>
+<text font-family="monospace" font-size="16" letter-spacing="3" x="1.5" y="5.6" text-anchor="middle" fill="#ffffff">ARLES</text>
+</g>
+<g id="mask" stroke="#78391a" fill="url(#stripes)"></g>
+</svg>
+<output id="result" aria-live="polite" aria-atomic="true"></output>
+<details><summary id="method">How does Auto work?</summary><p id="description">It checks the whole word above and below at 3×, 2× and 1×. It reserves more than 1° of clear space around each excluded area and hides the copy when no option fits. The map, angles and margin are examples. Manual positions always use 3×.</p></details>
+</main>
+<script id="geometry">
+'use strict';
+const maps = [[[0,0,3]], [[0,0,3],[4,6,1]], [[0,0,4]], [[0,0,5]]];
+function spare(areas,offset,zoom) {
+  return Math.min(...areas.map(([x,y,r])=>
+    Math.hypot(Math.max(0,Math.abs(x)-2*zoom),
+               Math.max(0,Math.abs(y-offset)-zoom/2))-r-1));
+}
+function choose(areas) {
+  for (const zoom of [3,2,1]) {
+    for (const offset of [6,-6]) {
+      if (spare(areas,offset,zoom)>0) return {offset,zoom};
+    }
+  }
+  return null;
+}
+</script>
+<script>
+'use strict';
+const el = id=>document.getElementById(id);
+const buttons = [...document.querySelectorAll('button[data-choice]')];
+const french = {
+  tag:'Concept optique · cartes fictives',heading:'Déplacer un mot autour d’une zone aveugle',
+  intro:'Comparez les positions du même mot. Les hachures indiquent les zones exclues du calcul. Ce schéma géométrique ne prédit pas ce que voit une personne.',
+  mapLabel:'Exemple de carte',posLabel:'Position à 3× ou placement automatique',
+  method:'Comment fonctionne le mode Auto ?',
+  description:'Le modèle vérifie le mot entier en haut et en bas à 3×, 2× puis 1×. Il exige un espace libre supérieur à 1° autour de chaque zone exclue. Si aucune position ne convient, le mot disparaît. Ces valeurs sont fictives. Le mode manuel reste à 3×.'
+};
+const english = Object.fromEntries(Object.keys(french).map(k=>[k,el(k).textContent]));
+const pos = {en:['Centre','Above','Below','Auto'],fr:['Centre','En haut','En bas','Auto']};
+const names = {en:Array.from(el('map').options,o=>o.textContent),fr:['Une zone centrale','Zones centrale et supérieure','Zone centrale élargie','Zone centrale maximale']};
+let lang='en',choice='auto';
+function draw() {
+  const areas=maps[Number(el('map').value)];
+  const p=choice==='auto'?choose(areas):{offset:Number(choice),zoom:3};
+  const fr=lang==='fr';
+  buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(b.dataset.choice===choice));b.textContent=pos[lang][i]});
+  el('mask').replaceChildren();
+  for (const [x,y,r] of areas) {
+    const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx',18*x);circle.setAttribute('cy',-18*y);circle.setAttribute('r',18*r);
+    el('mask').appendChild(circle);
+  }
+  const word=el('copy');
+  word.setAttribute('display',p?'inline':'none');
+  if(!p) {
+    el('result').textContent=fr?'Affichage éteint. Aucune position ne convient, même à 1×.':'Display off. Neither position fits even at 1×.';
+    return;
+  }
+  word.setAttribute('transform','translate(0 '+(-18*p.offset)+') scale('+p.zoom+')');
+  const label=pos[lang][[0,6,-6].indexOf(p.offset)];
+  const margin=spare(areas,p.offset,p.zoom);
+  const state=margin>0
+    ?(fr?'Le mot entier respecte la marge.':'The whole word clears the margin.')
+    :margin>=-1?(fr?'Marge insuffisante.':'There is too little space for the margin.')
+    :(fr?'Une partie du mot recouvre une zone exclue.':'Part of the word overlaps a blind area.');
+  el('result').textContent='ARLES · '+label+' · '+p.zoom+'×. '+state;
+}
+el('language').addEventListener('click',()=>{
+  lang=lang==='en'?'fr':'en';
+  document.documentElement.lang=lang;
+  el('language').lang=lang==='en'?'fr':'en';
+  el('language').textContent=lang==='en'?'Français':'English';
+  Object.entries(lang==='fr'?french:english).forEach(([k,v])=>el(k).textContent=v);
+  Array.from(el('map').options).forEach((opt,i)=>opt.textContent=names[lang][i]);
+  draw();
+});
+buttons.forEach(b=>b.addEventListener('click',()=>{choice=b.dataset.choice;draw()}));
+el('map').addEventListener('change',draw);
+draw();
+</script>
+</body>
+</html>
