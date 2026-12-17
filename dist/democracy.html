@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking democracy · Open Effort</title><link rel="icon" href="mark.svg"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css"><script type="module" src="labs.mjs"></script>
+</head><body><header><div class="wrap bar"><a href="./" class="brand"><img src="mark.svg" width="38" height="38" alt="">Open Effort</a>
+<nav><a class="hide" href="./#project/democracy">Progress</a><a class="border" href="./#match/democracy">Contribute</a></nav></div></header>
+<main class="article"><p class="eyebrow">Rethinking democracy · Open question</p><h1>How can we live together as equals when we disagree?</h1>
+<p><strong>Starting thesis.</strong> A majority can decide a question, but it cannot decide whose rights count. A healthy democracy asks everyone to give ground sometimes, without always asking the same people to yield.</p>
+<p>Does shared compromise produce better decisions, or sometimes just widespread frustration?</p><div class="actions"><a class="primary" href="https://github.com/levyio/open-effort/issues/7">Discuss and vote</a><a class="border" href="./#branch/democracy">Propose another direction</a></div>
+<section><h2>Who gives ground?</h2>
+<p>Imagine six decisions in a town. Each time, a third of residents give up something they wanted. In one town the burden rotates. In another, the same neighbourhood always loses. The average disappointment is identical. Which town is fairer?</p>
+<p>We propose equal rights, protection of minorities, room for dissent, public reasons and a way to challenge decisions as starting principles. How could we measure whether people were heard, even when they lost?</p>
+<p><a href="#reset">Try a blank-ballot reset</a> · <a href="#compute">Contribute computer time</a></p></section>
+<section id="reset"><h2>What if a blank vote changed the question?</h2>
+<p>One proposal lets voters explicitly choose “None of the above”. If that choice wins more than half of valid votes, citizens set the agenda before a new election. A tie does not trigger a reset. Abstentions, unmarked and invalid ballots are outside this example.</p>
+<div class="note"><label>Explicit “none” choices out of 100 valid votes<input id="noneCount" type="range" min="0" max="100" step="1" value="51"></label>
+<output for="noneCount" id="count"></output><small>This is a simulation. No election or public poll is taking place.</small></div>
+<div id="agenda"><h3>Imagine the next five years</h3>
+<p>What would you like to change? Give up to five priorities for a fictional community. Then consider a proposal from someone who disagrees with you. The page keeps entries in memory only. Do not enter personal information.</p>
+<div class="stack" id="priorities"><label>Priority 1<input autocomplete="off" maxlength="160" placeholder="For example, an evening bus service"></label>
+<label>Priority 2<input autocomplete="off" maxlength="160"></label><label>Priority 3<input autocomplete="off" maxlength="160"></label>
+<label>Priority 4<input autocomplete="off" maxlength="160"></label><label>Priority 5<input autocomplete="off" maxlength="160"></label></div>
+<label>What should happen to the previous candidates?<select id="rule"><option value="renew">Open a new slate for one election</option><option value="retain">Let voters reconsider individuals</option><option value="other">Keep nominations open to everyone</option></select></label>
+<div class="actions"><button id="review" class="primary">Try this process</button><button class="border" id="erase">Clear my entries</button></div>
+<div class="note" id="reviewResult" hidden aria-live="polite"></div></div>
+<details><summary>What could go wrong?</summary><p>Who combines similar priorities? How would people correct a misleading summary, include a dissenting view, keep basic services running, or resolve a second rejection? Could a knowledge test exclude people unfairly?</p><p>One alternative gives everyone an optional explanation and a chance to check understanding. Participation never depends on a score. A personal AI could point out missing assumptions on request. The design excludes automated voting, hidden political profiles and identity-based targeting.</p></details>
+</section>
+<section id="compute"><h2>Lend a little computing time</h2>
+<p>Would counting only first choices and awarding points for second choices pick different winners? Compare the rules for nine invented voters and three fictional options. Each volunteer can run one batch of 46,656 combinations, entirely on this device.</p>
+<p>The exercise covers 216 batches. The code counts equal winners, different winners and ties. It models no actual population. It cannot tell us which rule is fair.</p>
+<div class="note">
+<label>Batch number, 1 to 216<input type="number" id="block" min="1" max="216" value="1" step="1"></label>
+<div class="actions"><button class="primary" id="run">Run one batch</button><button class="border" id="next">Check community progress</button></div>
+<p role="status" id="community">Checking progress reads public GitHub comments and suggests a batch. No background work.</p>
+<progress id="checked" hidden max="216" aria-label="Batches with matching reports"></progress>
+<output id="result"></output>
+<div id="report" hidden><label>Result line for the public task<input id="reportLine" readonly></label>
+<p>If you choose to share, copy this line into a new comment on <a href="https://github.com/levyio/rethinking-democracy/issues/5" target="_blank" rel="noopener">the batch discussion</a>. A second account can compare results. Agreement still needs independent review.</p></div></div>
+<details><summary>How the rules work</summary><p>Plurality counts one point for a first choice. Borda gives two points to first place, one to second and zero to third. If either rule has a tie for first place, the profile goes into the tie category. Otherwise we compare the two winners.</p><p>Six possible rankings per ballot give 6⁹ = 10,077,696 ordered profiles. The result line lists the version, batch number, agreements, differences and ties. <a href="https://github.com/levyio/open-effort/blob/main/dist/core.mjs">Inspect the code</a>.</p></details></section>
+<div class="actions"><a href="./#project/democracy">Project and progress</a> · <a href="./#projects">All projects</a> · <a href="https://github.com/levyio/rethinking-democracy/blob/main/README.md">Methods and open questions</a></div>
+</main></body></html>

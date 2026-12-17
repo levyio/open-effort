@@ -1,0 +1,194 @@
+[
+  {
+    "title": "Smart glasses for reading",
+    "area": "Macular degeneration",
+    "kind": "Assistive technology",
+    "description": "Can moving a magnified word help someone with central vision loss read a sign? Try the simulated display and check its limits.",
+    "benefit": "Readers with central vision loss could gain a low-cost reading aid if the idea proves useful. A change in placement needs comparison with ordinary zoom.",
+    "stage": "Offline demo",
+    "proof": "MODEL.md",
+    "repo": "levyio/macular-degeneration-smart-glasses",
+    "ballot": 1,
+    "id": "glasses",
+    "category": "Accessibility",
+    "tasks": [
+      [
+        1,
+        "software",
+        25,
+        "Test a placement that misses the edge but touches a corner"
+      ],
+      [
+        2,
+        "accessibility",
+        10,
+        "Check the reading demo using only a keyboard"
+      ],
+      [
+        3,
+        "language",
+        15,
+        "Compare the English and French fallback messages"
+      ]
+    ],
+    "question": "Can moving a magnified word help someone with central vision loss read more accurately than ordinary zoom?",
+    "thesis": "At the same magnification, placing the word in a usable part of the visual field may help some readers. A comparison could also find no advantage or more fatigue.",
+    "alternative": "A reader might prefer a fixed location, or a different aid altogether. Which everyday task should decide?"
+  },
+  {
+    "id": "democracy",
+    "category": "Civic life",
+    "area": "Public decision-making",
+    "title": "Rethinking democracy",
+    "description": "How can a majority make decisions while protecting equal rights and making room for dissent? Explore ideas or test a voting rule.",
+    "kind": "Civic research",
+    "stage": "Open discussion",
+    "benefit": "Communities setting priorities need ways to include people with little time, a language barrier or an unpopular view. We are testing how different rules affect the outcome on invented examples.",
+    "proof": "README.md",
+    "repo": "levyio/rethinking-democracy",
+    "ballot": 7,
+    "tasks": [
+      [
+        1,
+        "civic",
+        10,
+        "Test the idea of shared compromise"
+      ],
+      [
+        2,
+        "civic",
+        15,
+        "Test a blank-ballot majority and citizen-led reset"
+      ],
+      [
+        3,
+        "accessibility",
+        10,
+        "Identify a barrier to participation in a public priority vote"
+      ],
+      [
+        4,
+        "evidence",
+        25,
+        "Find an example of preserving a minority view"
+      ],
+      [
+        5,
+        "compute",
+        1,
+        "Compare two counting rules on one batch of invented ballots"
+      ]
+    ],
+    "question": "How can we live together as equals when we disagree?",
+    "thesis": "A majority can decide a question, but it cannot decide whose rights count. A healthy democracy asks everyone to give ground sometimes, without always asking the same people to yield.",
+    "alternative": "Does shared compromise produce better decisions, or sometimes just widespread frustration?"
+  },
+  {
+    "title": "Retinal cell replacement",
+    "area": "Retinal degeneration",
+    "kind": "Evidence review",
+    "description": "Help readers tell the difference between a surviving retinal graft and evidence that someone can see better.",
+    "benefit": "Patients, families and researchers need to know which outcomes each study actually measured. A clearer evidence map could reveal where follow-up is missing.",
+    "stage": "Evidence map",
+    "proof": "RESEARCH.md",
+    "repo": "levyio/retinal-degeneration-cell-replacement",
+    "ballot": 2,
+    "id": "retina",
+    "category": "Health",
+    "tasks": [
+      [
+        1,
+        "evidence",
+        25,
+        "Separate the study plan in R1 from the outcomes reported in R2"
+      ],
+      [
+        2,
+        "accessibility",
+        10,
+        "Explain the difference between graft survival and useful vision"
+      ],
+      [
+        3,
+        "language",
+        15,
+        "Review the French terms for retinal support and light detection"
+      ]
+    ],
+    "question": "What would show that replacement retinal cells add useful vision?",
+    "thesis": "A new light response linked to a practical visual task could help distinguish new function from protection of the vision that remains.",
+    "alternative": "Could protecting existing cells matter more to some people than replacing lost cells?"
+  },
+  {
+    "title": "Inner-ear hair cell regeneration",
+    "area": "Sensorineural hearing loss",
+    "kind": "Evidence review",
+    "description": "Check research on regrowing inner-ear hair cells and make the findings about hearing and speech easier to understand.",
+    "benefit": "Deaf and hard-of-hearing readers and researchers can compare the outcomes they care about, including understanding speech in noise. No preference for treatment is assumed.",
+    "stage": "Evidence map",
+    "proof": "RESEARCH.md",
+    "repo": "levyio/sensorineural-hearing-loss-hair-cell-regeneration",
+    "ballot": 3,
+    "id": "hearing",
+    "category": "Health",
+    "tasks": [
+      [
+        1,
+        "evidence",
+        25,
+        "Verify the primary hearing outcome reported for H1"
+      ],
+      [
+        2,
+        "accessibility",
+        10,
+        "Describe a listening outcome in everyday language"
+      ],
+      [
+        3,
+        "language",
+        15,
+        "Review the French distinction between repair and regrowth"
+      ]
+    ],
+    "question": "What would count as meaningful hearing improvement if lost inner-ear hair cells could be replaced?",
+    "thesis": "A change in hearing thresholds may tell only part of the story. Measures chosen by people affected, such as understanding speech in noise, could reveal different outcomes.",
+    "alternative": "Which outcomes matter to people who do not seek a medical intervention?"
+  },
+  {
+    "id": "journalism",
+    "title": "Proportionate Journalism",
+    "area": "Media coverage and accountability",
+    "category": "Media",
+    "kind": "Open inquiry",
+    "stage": "Comparison tool",
+    "description": "Compare how newsrooms, YouTube channels and TV series divide attention among stories, places and people.",
+    "benefit": "Audiences and journalists could check claims about coverage, funding and representation with transparent data, and challenge the choice of benchmark.",
+    "question": "Who gets attention in the media, and compared with what?",
+    "thesis": "Publishing how attention is measured and how the baseline was chosen can reveal patterns that individual stories miss.",
+    "alternative": "What if a channel is serving a specific audience or covering an unusually consequential event? Could the comparison itself be biased?",
+    "proof": "README.md",
+    "repo": "levyio/proportionate-journalism",
+    "ballot": 12,
+    "tasks": [
+      [
+        1,
+        "evidence",
+        15,
+        "Compare two benchmarks for the same coverage sample"
+      ],
+      [
+        2,
+        "evidence",
+        20,
+        "Design an ownership and funding source record"
+      ],
+      [
+        3,
+        "language",
+        15,
+        "Suggest a way to code a fictional programme or video"
+      ]
+    ]
+  }
+]

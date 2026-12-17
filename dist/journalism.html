@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proportionate Journalism · Open Effort</title><link rel="icon" href="mark.svg"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css"><script type="module" src="labs.mjs"></script>
+</head><body><header><div class="wrap bar"><a href="./" class="brand"><img src="mark.svg" width="38" height="38" alt="">Open Effort</a>
+<nav><a class="hide" href="./#project/journalism">Progress</a><a class="border" href="./#match/journalism">Contribute</a></nav></div></header>
+<main class="article"><p class="eyebrow">Proportionate Journalism · Open question</p><h1>Who gets attention in the media, and compared with what?</h1>
+<p><strong>Starting thesis.</strong> Publishing how attention is measured and how the baseline was chosen can reveal patterns that individual stories miss.</p>
+<p>What if a channel is serving a specific audience or covering an unusually consequential event? Could the comparison itself be biased?</p><div class="actions"><a class="primary" href="https://github.com/levyio/open-effort/issues/12">Discuss and vote</a><a class="border" href="./#branch/journalism">Propose another direction</a></div>
+<section><h2>Same coverage, different conclusions</h2>
+<p>In this invented example a channel devotes 30 of its 100 minutes to an issue. Peers devoted 20% of airtime to it. The same issue accounts for 45% of recorded events. Which comparison should guide your judgement?</p>
+<div class="note">
+<div class="grid"><label>Minutes on one subject<input type="number" id="part" min="0" step="any" value="30"></label>
+<label>Total minutes sampled<input type="number" id="whole" min="0" step="any" value="100"></label>
+<label>Peer airtime share (%)<input type="number" id="peer" min="0" max="100" step="any" value="20"></label>
+<label>Share of events (%)<input type="number" id="events" min="0" max="100" step="any" value="45"></label></div>
+<div id="chart"><span id="label0"></span><div class="measure"><span></span></div><span id="label1"></span><div class="measure"><span></span></div><span id="label2"></span><div class="measure"><span></span></div></div>
+<output id="comparison"></output><button class="text" id="default">Restore example</button></div>
+<p>These figures are synthetic. Frequency may differ from severity or public need. A gap does not demonstrate intent, accuracy, ideology or control. Try a second period and see whether the conclusion holds.</p></section>
+<section><h2>What counts as attention?</h2>
+<p>Compare like with like. Newsrooms could be compared on story prominence, minutes, sources quoted or corrections. On YouTube, distinguish uploads from what a recommendation system shows. For a soap opera, consider speaking time and which characters make consequential choices. Keep fiction distinct from news.</p>
+<p>For coverage of countries, majorities or minorities, record uncertainty. Do not assign identity from a name, accent or appearance. Two independent readers can compare their coding of favourable, unfavourable, mixed or unclear treatment.</p>
+<h2>Who pays, and what can we establish?</h2>
+<p>Give ownership and funding their own source record. Check the reporting period, corporate filings, public budgets, financial statements, sponsorship disclosures and any editorial safeguards. Distinguish a state-owned outlet from an independently governed public broadcaster.</p>
+<p>Keep a publisher’s stated position separate from a researcher’s interpretation. Link the evidence, invite corrections and include competing explanations. An undisclosed amount should remain unknown.</p>
+<div class="actions"><a class="primary" href="./#match/journalism">Choose a task</a><a class="border" href="https://github.com/levyio/proportionate-journalism/blob/main/sample.csv">See the sample data</a></div></section>
+<div class="actions"><a href="./#project/journalism">Project and progress</a> · <a href="./#projects">All projects</a> · <a href="https://github.com/levyio/proportionate-journalism/blob/main/README.md">Methods and open questions</a></div>
+</main></body></html>

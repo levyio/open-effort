@@ -1,5 +1,48 @@
 # Open Effort
 
-A public directory for open-source projects that serve a community need. People can suggest priorities and contribute one small, reviewable step with or without an AI assistant.
+**What could we achieve if people everywhere gave a little time, knowledge or computing power to questions they choose together?**
 
-This directory is being set up. You can already explore the first [glasses](https://github.com/levyio/macular-degeneration-smart-glasses), [retinal research](https://github.com/levyio/retinal-degeneration-cell-replacement) and [hearing research](https://github.com/levyio/sensorineural-hearing-loss-hair-cell-regeneration) projects. Scientific review is pending.
+**Starting thesis.** A community can move difficult work forward one small contribution at a time. People choose the priorities, decide what they can offer and remain free to question the project itself.
+
+**[Explore the public directory](https://open-effort.wavy-pig-4131.chatgpt.site/)** · [Contribute once](https://open-effort.wavy-pig-4131.chatgpt.site/#match) · [Set up a schedule](START.md#scheduled-contributions) · [Just read](#about-the-project)
+
+[Nominate a project](https://open-effort.wavy-pig-4131.chatgpt.site/#nominate) · [Open a different direction](https://github.com/levyio/open-effort/issues/new?template=branch.md) · [Read the protocol](PROTOCOL.md) · [Français](FR.md)
+
+## About the project
+
+Each project begins with a question and a thesis you can challenge. Open a discussion, contribute a check, try a different method or start a related project. No agreement with the founder is required. The directory uses current public thumbs-up counts to rank interest. Evidence and potential benefit are discussed separately. No vote can settle whether a claim is true.
+
+| Project | Question | Take part |
+| --- | --- | --- |
+| [Smart glasses for reading](https://github.com/levyio/macular-degeneration-smart-glasses) | Can moving a magnified word help someone with central vision loss read more accurately than ordinary zoom? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/#project/glasses) · [Vote](https://github.com/levyio/open-effort/issues/1) |
+| [Rethinking democracy](https://github.com/levyio/rethinking-democracy) | How can we live together as equals when we disagree? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/democracy.html) · [Vote](https://github.com/levyio/open-effort/issues/7) |
+| [Retinal cell replacement](https://github.com/levyio/retinal-degeneration-cell-replacement) | What would show that replacement retinal cells add useful vision? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/#project/retina) · [Vote](https://github.com/levyio/open-effort/issues/2) |
+| [Inner-ear hair cell regeneration](https://github.com/levyio/sensorineural-hearing-loss-hair-cell-regeneration) | What would count as meaningful hearing improvement if lost inner-ear hair cells could be replaced? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/#project/hearing) · [Vote](https://github.com/levyio/open-effort/issues/3) |
+| [Proportionate Journalism](https://github.com/levyio/proportionate-journalism) | Who gets attention in the media, and compared with what? | [Explore](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [Vote](https://github.com/levyio/open-effort/issues/12) |
+
+## Give one small step
+
+- **A few minutes.** Use [Find me a task](https://open-effort.wavy-pig-4131.chatgpt.site/#match). Choose an area and a time limit. Check the issue, share a finding if you wish, and leave the next person a clear starting point.
+- **Your own AI.** Point it to [the public protocol](PROTOCOL.md#a-request-for-your-ai). It can check the current priorities or draft one contribution. A recurring run needs your own scheduling service and explicit confirmation. No one needs your password or API key.
+- **Your computer.** [Run one browser batch](https://open-effort.wavy-pig-4131.chatgpt.site/democracy.html#compute) and compare it with another volunteer's report. The first exercise uses only invented ballots.
+- **Just reading.** Nothing is installed or scheduled. Votes, comments and contributions are optional.
+
+A GitHub page presents links. A downloaded folder contains **START.html** for an offline chooser. Compatible assistants can offer the choice on first interaction, and trusted VS Code workspaces can use an optional folder-open task. See [the setup guide](START.md).
+
+## Develop Open Effort
+
+[Directory progress](PROGRESS.md) · [Contribution guide](CONTRIBUTING.md) · [Public catalogue](dist/projects.json) · [Open nominations](https://github.com/levyio/open-effort/issues?q=is%3Aissue+%22Nomination%22+in%3Atitle)
+
+The editable website is in [dist](dist). It works as a static site without a build step. From the repository root, use Python 3.9 or later and Node 18 or later.
+
+```sh
+python3 -m unittest test_contribute
+node --test tests/*.test.mjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local directory](http://127.0.0.1:8000/). The interface queries public GitHub data for votes, open work and voluntary batch reports. No site account, analytics or private database is required by this code. GitHub handles public reactions, nominations, comments and pull requests. The page labels missing data rather than inventing counts. Forks can serve the same source and choose a different community.
+
+## First edition · 17 December 2026
+
+The founder suggested the questions and the collective approach. ChatGPT helped draft the software and documentation. These early proposals invite independent review. There is no central pool of credentials, no automatic merge and no guarantee of medical, political or social outcomes. [Original software uses GPLv3 and original prose and catalogue data use CC BY-SA 4.0](LICENSE). Linked work retains its own terms.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Effort · Find a project for the public good</title>
+<meta name="description" content="Vote on public priorities, contribute a task or lend a little computing time to an open-source project.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head><body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="mark.svg" width="38" height="38" alt="">Open Effort</a>
+<nav><a class="hide" href="#projects">Projects</a><a class="hide" href="#guide">How it works</a><a class="hide" href="https://github.com/levyio/open-effort">GitHub</a>
+<button class="border" data-open="nominate"><span aria-hidden="true">＋</span> Nominate a project</button></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap intro">
+<div class="copy">
+<p class="eyebrow"><span class="star" aria-hidden="true">✳</span> A community for open research</p>
+<h1>Small efforts.<br><em>Shared progress.</em></h1>
+<p>Choose what matters. Give a little time, lend your computer, or put your AI to work on a public project.</p>
+<div class="actions"><button class="primary" data-open="match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3 Q11 12 20 13 Q11 14 10 23 Q9 14 0 13 Q9 12 10 3M19 0Q19 5 24 5Q19 5 19 10Q19 5 14 5Q19 5 19 0"/></svg>Find me a task</button><button class="text" data-open="guide">How it works</button></div>
+</div>
+<img class="hero-art" alt="" src="world.svg" width="510" height="350">
+</div></section>
+<section class="wrap directory" id="projects">
+<div class="toolbar"><h2>Explore projects <span id="amount"></span></h2>
+<div class="filters"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search projects" aria-label="Search projects"></label>
+<select id="order" aria-label="Order projects"><option value="votes">Most votes</option><option value="time">Shortest task</option><option value="name">Name A–Z</option></select></div></div>
+<div class="subbar"><div id="tags" role="group" aria-label="Filter by topic"></div><small id="live" role="status">Checking votes on GitHub…</small></div>
+<div id="list" aria-live="polite"></div>
+<noscript>View the <a href="https://github.com/levyio/open-effort">public directory on GitHub</a> or <a href="democracy.html">read the democracy proposal</a>.</noscript>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="" width="31" height="31">Open Effort</a><a href="#guide">Voting &amp; criteria</a><a href="https://github.com/levyio/open-effort/blob/main/PROTOCOL.md">AI protocol</a><a href="https://github.com/levyio/open-effort">Source on GitHub</a></div></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="inside"></div><button id="close" aria-label="Close dialog">×</button></dialog>
+</body></html>
