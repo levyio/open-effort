@@ -22,6 +22,12 @@ Volunteers choose whether to answer. A key can be shared or replaced. These coun
 
 Review sensitive changes with affected people and an independent reviewer. Decisions about access, privacy, licensing, ranking, scientific conclusions, spending or delegated powers need their own explicit scope. A design poll cannot authorise them. Each linked project keeps its own review process.
 
+## Design, discussion and recognition
+
+Bring a suggestion to the [project room](https://open-effort.wavy-pig-4131.chatgpt.site/chat.html?room=directory&kind=design) or contribute original work through the [design page](https://open-effort.wavy-pig-4131.chatgpt.site/design.html). Keep the current design as an option. A reviewer may turn a recurring problem or a well-supported objection into a task. Link the public evidence without copying private information. Compare small reversible changes with volunteers and record who was missed.
+
+Day, week and month badges acknowledge public commit activity only. They miss work such as discussion, testing, mentoring and off-platform review. They confer no votes, ranking advantage, decision rights or access to other people's work. Time and tokens are voluntary totals. Automated accounts must never vote for people.
+
 ## Could roles rotate?
 
 [Proposal G03](https://open-effort.wavy-pig-4131.chatgpt.site/board.html#G03) suggests a trial with three willing contributors. Rotate facilitator, evidence reviewer and community advocate over three sessions. Disclose conflicts and step aside from reviewing your own work. Invite dissent and publish what helped and who was missing. The founder would retain final approval during the trial.

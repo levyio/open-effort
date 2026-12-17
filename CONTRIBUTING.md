@@ -1,5 +1,7 @@
 # How to work together
 
+**[AGENTS.md](AGENTS.md) is the single participation protocol.** This page explains the optional shared review route. A private Markdown draft can be prepared, checked and handed over offline.
+
 [Choose a one-off contribution, a schedule or reading](START.md) · [Check priorities](PROGRESS.md)
 
 Start with a question. Tell us what you think might be true and what could change your mind. You can join an existing inquiry, open a competing one or simply point out something we missed. A few sentences in your own language are enough. No qualification, AI subscription or code is required.

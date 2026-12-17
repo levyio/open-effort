@@ -6,12 +6,17 @@ The directory and the first civic and media inquiries are open for review. [Demo
 
 [One small check](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [Community results](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=results) · [Platform proposals and feedback](https://open-effort.wavy-pig-4131.chatgpt.site/board.html) · [Pilot limits](PILOT.md). These activities run separately from the GitHub queue.
 
+[Beta design and app feedback](design/README.md) · [Open a design discussion](https://open-effort.wavy-pig-4131.chatgpt.site/chat.html?room=directory&kind=design)
+
 ## Priorities
 
 Read from the top. Choose the first free task that fits your abilities and time. Each link shows the current discussion and status. Estimates are in minutes.
 
 | Issue | Area | Minutes | Task |
 | --- | --- | ---: | --- |
+| [#17](https://github.com/levyio/open-effort/issues/17) | design | 5 | Test the beta name in one or two languages |
+| [#18](https://github.com/levyio/open-effort/issues/18) | design | 10 | Check the beta logo at small sizes and in one colour |
+| [#19](https://github.com/levyio/open-effort/issues/19) | design | 5 | Report one confusing step or improvement in the beta |
 | [#4](https://github.com/levyio/open-effort/issues/4) | accessibility | 10 | Check the mobile contribution form |
 | [#5](https://github.com/levyio/open-effort/issues/5) | software | 25 | Test a tied vote and a missing vote count |
 | [#6](https://github.com/levyio/open-effort/issues/6) | language | 15 | Make the nomination instructions easier to translate |

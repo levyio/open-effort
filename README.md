@@ -4,9 +4,15 @@
 
 **Starting thesis.** A community can move difficult work forward one small contribution at a time. People choose the priorities, decide what they can offer and remain free to question the project itself.
 
+**[Start with AGENTS.md](AGENTS.md)** · [Project chat](https://open-effort.wavy-pig-4131.chatgpt.site/chat.html?room=directory) · [Portable guide](https://open-effort.wavy-pig-4131.chatgpt.site/portable.html?project=directory)
+
+One file gives a person or any AI a five-minute offline task, review rules and a handoff. No provider, account or installation is required. The linked beta website is temporary.
+
+[Design, name, logo & app feedback](design/README.md) · [Independent hosting](HOSTING.md) · [Project admission](ADMISSION.md)
+
 **[Explore the public directory](https://open-effort.wavy-pig-4131.chatgpt.site/)** · [Contribute once](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [Set up a schedule](START.md#scheduled-contributions) · [Just read](#about-the-project)
 
-[Nominate a project](https://open-effort.wavy-pig-4131.chatgpt.site/#nominate) · [Open a different direction](https://github.com/levyio/open-effort/issues/new?template=branch.md) · [Read the protocol](PROTOCOL.md) · [Français](FR.md)
+[Nominate a project](https://open-effort.wavy-pig-4131.chatgpt.site/#nominate) · [Open a different direction](https://github.com/levyio/open-effort/issues/new?template=branch.md) · [Protocol details](PROTOCOL.md) · [Français](FR.md)
 
 [Live progress across the projects](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html) · [Coverage explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [Media API](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html#api)
 
@@ -29,11 +35,11 @@ Each project begins with a question and a thesis you can challenge. Open a discu
 ## Give one small step
 
 - **A few minutes.** Use [Find me a task](https://open-effort.wavy-pig-4131.chatgpt.site/#match). Choose an area and a time limit. Check the issue, share a finding if you wish, and leave the next person a clear starting point.
-- **Your own AI.** Point it to [the public protocol](PROTOCOL.md#a-request-for-your-ai). It can check the current priorities or draft one contribution. A recurring run needs your own scheduling service and explicit confirmation. No one needs your password or API key.
+- **Your own AI.** Point it to [AGENTS.md](AGENTS.md). It can check the current priorities or draft one contribution. A recurring run needs your own scheduling service and explicit confirmation. No one needs your password or API key.
 - **Your computer.** [Run one browser batch](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=computer) and compare it with another volunteer's report. The first exercise uses only invented ballots.
 - **Just reading.** Nothing is installed or scheduled. Votes, comments and contributions are optional.
 
-A GitHub page presents links. A downloaded folder contains **START.html** for an offline chooser. Compatible assistants can offer the choice on first interaction, and trusted VS Code workspaces can use an optional folder-open task. See [the setup guide](START.md).
+A GitHub page presents links. A downloaded folder contains **START.html** for an offline chooser. Assistants can offer the choice on first interaction. A trusted editor can open START.html with the folder. See [the setup guide](START.md).
 
 ## Match an available task automatically
 
@@ -63,7 +69,9 @@ node --test tests/*.test.mjs
 node server/self-host.mjs
 ```
 
-Open [the local directory](http://127.0.0.1:8000/). The interface queries public GitHub data for votes, open work and voluntary batch reports. The [community service](PILOT.md) records voluntary coded answers in a database and exposes aggregate results. No account is needed for these checks. GitHub handles public reactions, nominations, comments and pull requests. The page labels missing data rather than inventing counts. Forks can serve the same source and choose a different community.
+Open [the local directory](http://127.0.0.1:8000/). A new self-hosted copy uses local data. The temporary beta enables optional public GitHub reads for votes, open work, commit history and voluntary batch reports. The [community service](PILOT.md) records voluntary coded answers, optional time and token totals, and separate public room messages. No account is needed for these checks. GitHub handles public reactions, nominations, comments and pull requests. The page labels missing data rather than inventing counts. Forks can serve the same source and choose a different community.
+
+To try a five-minute design task locally, use `python3 contribute.py offline --packet --skill design --minutes 5`. Change `offline` to `once` to check availability on the public tracker. The command prints a private assignment. [AGENTS.md](AGENTS.md) explains how to pass it to an assistant of your choice.
 
 ## First edition · 17 December 2026
 

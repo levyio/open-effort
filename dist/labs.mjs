@@ -52,6 +52,11 @@ if($('noneCount')){
       $('report').hidden=false
     }catch{$('result').textContent='Enter a whole number between 1 and 216.'}
   }
+  const {instance}=await import('./portable-core.mjs')
+  if(!(await instance()).github){
+    $('next').hidden=true
+    $('community').textContent='Choose a batch here or use the local contribution page for shared checks.'
+  }
   $('next').onclick=async()=>{
     $('community').textContent='Checking public reports…'
     $('checked').hidden=true

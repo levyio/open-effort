@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Web-standard request handler shared by the D1 site and the SQLite mirror.
+import {chat} from './rooms.mjs'
 export const SIZE=46656, BLOCKS=216
 const code=/^[ynu]{2}$/
 const methods=['human','assisted']
@@ -75,14 +76,14 @@ export function chooseTask(tasks,skip=[],random=Math.random){
 }
 const query=async(db,sql,...params)=>(await db.prepare(sql).bind(...params).all()).results
 const validKey=/^[a-f0-9]{64}$/
-async function payload(req){
-  if(!req.body||Number(req.headers.get('content-length'))>768)return null
-  const stream=req.body.getReader(),bytes=new Uint8Array(768)
+async function payload(req,limit=768){
+  if(!req.body||Number(req.headers.get('content-length'))>limit)return null
+  const stream=req.body.getReader(),bytes=new Uint8Array(limit)
   let n=0
   while(true){
     const part=await stream.read()
     if(part.done)break
-    if(n+part.value.byteLength>768){await stream.cancel();return null}
+    if(n+part.value.byteLength>limit){await stream.cancel();return null}
     bytes.set(part.value,n);n+=part.value.byteLength
   }
   try{return JSON.parse(new TextDecoder().decode(bytes.slice(0,n)))}catch{return null}
@@ -109,8 +110,9 @@ async function write(request,db,action,data,projects,edition,day){
   const fields=['edition','topic','task','consent']
   if(action==='submit')fields.push('answer','method')
   if(action==='submit'&&body.topic==='design')fields.push('qualifier')
+  if(action==='submit'&&!['design','priority'].includes(body.topic))fields.push('minutes','tokens')
   if(Object.keys(body).some(k=>!fields.includes(k)))return fail('fields')
-  const {topic,task,answer,method}=body
+  const {topic,task,answer,method,minutes=null,tokens=null}=body
   if(typeof topic!=='string'||typeof task!=='string')return fail('task')
   if(topic==='design'){
     if(task!==designTest)return fail('task')
@@ -144,16 +146,20 @@ async function write(request,db,action,data,projects,edition,day){
       .bind(edition,topic,task,participant,answer,method,day,usage).run()
     return response({recorded:true,edition,topic,task})
   }
+  for(const [value,max] of [[minutes,1440],[tokens,10000000]]){
+    if(value!==null&&(!Number.isSafeInteger(value)||value<0||value>max))return fail('usage')
+  }
   // One SQLite statement checks capacity and inserts atomically, including concurrent readers.
-  const result=await db.prepare(base+`SELECT ?,?,?,?,?,?,?,?
+  const result=await db.prepare(`INSERT INTO contributions (edition,topic,task,contributor,answer,method,day,daily_key,minutes,tokens)
+    SELECT ?,?,?,?,?,?,?,?,?,?
     WHERE (SELECT COUNT(*) FROM contributions WHERE edition=? AND topic=? AND task=?) < 3
     AND (SELECT COUNT(*) FROM contributions WHERE day=? AND daily_key=? AND topic NOT IN ('priority','design')) < 40
     ON CONFLICT(edition,topic,task,contributor) DO NOTHING`)
-    .bind(edition,topic,task,participant,answer,method,day,usage,edition,topic,task,day,usage).run()
+    .bind(edition,topic,task,participant,answer,method,day,usage,minutes,tokens,edition,topic,task,day,usage).run()
   if(result.meta.changes!==1){
-    const own=await query(db,'SELECT answer,method FROM contributions WHERE edition=? AND topic=? AND task=? AND contributor=?',edition,topic,task,participant)
+    const own=await query(db,'SELECT answer,method,minutes,tokens FROM contributions WHERE edition=? AND topic=? AND task=? AND contributor=?',edition,topic,task,participant)
     if(own.length){
-      if(own[0].answer===answer&&own[0].method===method)return response({recorded:true,duplicate:true,edition,topic,task})
+      if(own[0].answer===answer&&own[0].method===method&&own[0].minutes===minutes&&own[0].tokens===tokens)return response({recorded:true,duplicate:true,edition,topic,task})
       return fail('already_recorded',409)
     }
     const rows=await query(db,'SELECT count(*) AS n FROM contributions WHERE edition=? AND topic=? AND task=?',edition,topic,task)
@@ -166,6 +172,20 @@ export async function handle(request,db,data,projects){
   const day=new Date().toISOString().slice(0,10),edition='oe2-'+data.snapshot
   try{
     if(!db)return fail('offline',503)
+    if(action==='chat'){
+      if(request.method==='POST'){
+        const origin=request.headers.get('origin')
+        if((origin&&origin!==url.origin)||request.headers.get('sec-fetch-site')==='cross-site')return fail('origin',403)
+        if(request.headers.get('content-type')?.split(';')[0]!=='application/json')return fail('json',415)
+      }
+      return await chat(request,db,projects,{response,fail,digest,payload,query})
+    }
+    if(action==='activity'&&request.method==='GET'){
+      const [work]=await query(db,`SELECT count(*) AS reports, count(minutes) AS minute_reports, SUM(minutes) AS minutes,
+        count(tokens) AS token_reports, SUM(tokens) AS tokens FROM contributions WHERE edition=? AND topic NOT IN ('design','priority')`,edition)
+      const [chatStats]=await query(db,'SELECT COUNT(*) AS messages FROM room_messages WHERE hidden=?',0)
+      return response({edition,...work,...chatStats,self_reported:['minutes','tokens']})
+    }
     if(request.method==='POST'&&['submit','withdraw'].includes(action))return await write(request,db,action,data,projects,edition,day)
     if(request.method!=='GET')return fail('method',405)
     if(action==='design'){

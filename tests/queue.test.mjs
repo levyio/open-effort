@@ -7,6 +7,7 @@ const catalog=JSON.parse(readFileSync(new URL('../dist/projects.json',import.met
 const project=catalog[0]
 const row=(p,n,title='Check the result')=>'| [#'+n+'](https://github.com/'+p.repo+'/issues/'+n+') | evidence | 15 | '+title+' |'
 const map=text=>({content:Buffer.from(text).toString('base64'),encoding:'base64',sha:'1'.repeat(40)})
+const guide=p=>map(readFileSync(new URL('../dist/guides/'+p.id+'/AGENTS.md',import.meta.url),'utf8'))
 const branch={commit:{sha:"2".repeat(40)}}
 const issue=n=>({number:n,state:'open',assignees:[],labels:[],comments:0})
 test('live maps must be valid and point to the listed repository',()=>{
@@ -22,6 +23,7 @@ test('current data supersedes cached tasks and recognises claims, open reviews a
   const claim={body:'/claim\nMy test',updated_at:new Date().toISOString(),id:1,user:{id:5}}
   const response=await projectReport(project,async path=>{
     if(path.endsWith("/branches/main"))return branch
+    if(path.includes('/contents/AGENTS.md'))return guide(project)
     if(path.includes('/contents/'))return map(md)
     if(path.includes('/comments'))return [claim]
     return [issue(7),{...issue(8),comments:1},issue(9),{...issue(10),state:'closed'},
@@ -37,6 +39,7 @@ test('unavailable maps, comment failures and missing tasks do not return availab
   assert.match(markdown(data),/Partial report/)
   const comments=await projectReport(project,async path=>{
     if(path.endsWith("/branches/main"))return branch
+    if(path.includes('/contents/AGENTS.md'))return guide(project)
     if(path.includes('contents/'))return map(row(project,7))
     if(path.includes('comments'))throw Error()
     return [{...issue(7),comments:1}]
@@ -45,7 +48,7 @@ test('unavailable maps, comment failures and missing tasks do not return availab
 })
 test('parallel work stays outside the ordinary claims queue',async()=>{
   const demo=catalog.find(p=>p.id==='democracy')
-  const response=await projectReport(demo,async path=>path.endsWith('/branches/main')?branch:path.includes('contents/')?
+  const response=await projectReport(demo,async path=>path.endsWith('/branches/main')?branch:path.includes('/contents/AGENTS.md')?guide(demo):path.includes('contents/')?
     map(row(demo,1)+'\n[Compute](https://github.com/'+demo.repo+'/issues/5)'):[issue(1),issue(5)])
   assert.deepEqual(response.tasks.map(t=>t.state),['Open','Parallel batches'])
 })
@@ -60,6 +63,7 @@ test('the map is read at the advertised commit and a missing revision stops matc
   const result=await projectReport(project,async path=>{
     requested.push(path)
     if(path.endsWith('/branches/main'))return branch
+    if(path.includes('/contents/AGENTS.md'))return guide(project)
     if(path.includes('/contents/'))return map(row(project,7))
     return [issue(7)]
   })

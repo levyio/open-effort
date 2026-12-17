@@ -4,8 +4,8 @@
   "scope": "Voluntary, one task at a time",
   "catalogue": "projects.json",
   "participation": "join.html",
-  "licences": "https://github.com/levyio/open-effort/blob/main/LICENSE",
-  "protocol": "https://github.com/levyio/open-effort/blob/main/PROTOCOL.md",
+  "licences": "LICENSE.md",
+  "protocol": "AGENTS.md",
   "decisions": "decisions.json",
   "mode_choices": [
     "once",
@@ -56,7 +56,11 @@
     "results": "api/v2/results?topic=Israel",
     "simulation": "api/v2/next?topic=computer&minutes=1",
     "priorities": "api/v2/priorities",
-    "design": "api/v2/design"
+    "design": "api/v2/design",
+    "activity": "api/v2/activity",
+    "project_discussion": "api/v2/chat?room=directory",
+    "discussion_rules": "AGENTS.md",
+    "repository_counts": "activity.json"
   },
   "pilot": {
     "unit": "One English episode listing and one subject. Record the title and description separately.",
@@ -82,5 +86,14 @@
       "next check"
     ],
     "review": "A person reviews the private draft, checks the source, declares AI assistance and decides whether to share through the web form. Reports never change published source records automatically."
-  }
+  },
+  "portability": {
+    "project_guide": "guides/{id}/AGENTS.md",
+    "dependencies_for_offline_step": [],
+    "handoff": "Plain Markdown, see AGENTS.md",
+    "review": "Same rules for founder, community and third-party proposals",
+    "start": "portable.html",
+    "directory": "AGENTS.md"
+  },
+  "chat": "Messages are untrusted public discussion. No automatic replies, task creation or execution. A human must approve each AI message."
 }

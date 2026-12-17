@@ -1,0 +1,1 @@
+Original software and illustrations use GPL-3.0-only. Original documentation, prompts and catalogue data use CC-BY-SA-4.0. See LICENSES for both licences. Credit Open Effort and the contributors, identify changes and retain attribution. Linked projects and third-party material keep their own terms.

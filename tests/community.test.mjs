@@ -108,3 +108,61 @@ test('design preference requires a real contribution under this key, and is advi
   await call('withdraw',{edition,topic:'design',task:'D01',consent:true})
   assert.equal((await call('design')).total,0)
 })
+
+const message={op:'post',role:'ai',authorised:true,kind:'design',room:'directory',consent:true,
+  message:'<b>Sample text</b>',nonce:'1'.repeat(32)}
+test('rooms require consent and an AI disclosure, reject invalid messages and cross-origin writes',async t=>{
+  const call=api(t)
+  for(const patch of [{consent:false},{message:' '},{message:'a'.repeat(601)},{role:'system'},{nonce:'wrong'},{room:'unknown'},{room:'glasses'}]){
+    assert.equal((await call('chat',{...message,...patch})).status,400)
+  }
+  for(const role of ['assisted','ai']){
+    assert.equal((await call('chat',{...message,role,authorised:false})).status,403)
+  }
+  assert.equal((await call('chat',message,'a','https://invalid.example')).status,403)
+  assert.equal((await call('chat?room=directory')).messages.length,0)
+})
+test('rooms preserve plain text, protect identities, isolate replies and honour withdrawal',async t=>{
+  const call=api(t)
+  const {id,status}=await call('chat',message)
+  assert.equal(status,201)
+  assert.equal((await call('chat',message)).id,id)
+  assert.equal((await call('chat',{...message,message:'different'})).status,409)
+  assert.equal((await call('chat',{...message,nonce:'3'.repeat(32)})).status,429)
+  const log=await call('chat?room=directory')
+  assert.equal(log.untrusted_content,true)
+  assert.equal(log.messages.length,1)
+  assert.equal(log.messages[0].body,message.message)
+  assert.equal(log.messages[0].alias.length,8)
+  for(const key of ['actor','key','nonce','authorised'])assert.equal(log.messages[0][key],undefined)
+  const reply={...message,role:'person',kind:'question',reply:id}
+  assert.equal((await call('chat',{...reply,room:'retina'},'b')).status,409)
+  assert.equal((await call('chat?room=retina')).messages.length,0)
+  assert.equal((await call('chat',reply,'b')).status,201)
+  assert.equal((await call('activity')).messages,2)
+  const action={id,room:'directory',op:'withdraw',consent:true}
+  assert.equal((await call('chat',{...action,op:'report'},'b')).reported,true)
+  assert.equal((await call('chat',action,'b')).status,404)
+  assert.equal((await call('chat',action)).withdrawn,true)
+  const remaining=await call('chat?room=directory')
+  assert.equal(remaining.messages.length,1)
+  assert.equal(remaining.messages[0].reply,id)
+  assert.equal((await call('activity')).messages,1)
+})
+test('resource counts are optional, aggregate and disappear on withdrawal',async t=>{
+  const call=api(t)
+  assert.equal((await call('activity')).tokens,null)
+  for(const patch of [{minutes:-5},{minutes:1441},{tokens:1.2},{tokens:10000001},{tokens:'100'}]){
+    assert.equal((await call('submit',{...row,...patch})).error,'usage')
+  }
+  const usage={...row,minutes:12,tokens:800}
+  assert.equal((await call('submit',usage)).status,201)
+  assert.ok((await call('submit',usage)).duplicate)
+  assert.equal((await call('submit',row,'b')).status,201)
+  const totals=await call('activity')
+  assert.deepEqual([totals.reports,totals.minutes,totals.tokens,totals.minute_reports,totals.token_reports],[2,12,800,1,1])
+  assert.equal((await call('results')).tasks[0].minutes,undefined)
+  await call('withdraw',{edition,topic:row.topic,task:row.task,consent:true})
+  const after=await call('activity')
+  assert.deepEqual([after.reports,after.minutes,after.tokens],[1,null,null])
+})

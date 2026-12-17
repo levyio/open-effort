@@ -1,5 +1,7 @@
 # Open Effort
 
+[AGENTS.md](AGENTS.md) suffit à lui seul pour commencer hors ligne et transmettre un brouillon à une autre personne ou IA. Aucun compte ou fournisseur imposé. [Salon public du projet](https://open-effort.wavy-pig-4131.chatgpt.site/chat.html?room=directory) sur le site bêta provisoire.
+
 **Envie de participer ?** [Une fois](START.md#one-contribution) · [Régulièrement](START.md#scheduled-contributions) · [Lire seulement](#le-projet)
 
 [Suivi des tâches](PROGRESS.md) · Après téléchargement, ouvrez **START.html** et choisissez **Français**. Rien ne sera programmé sans votre accord.

@@ -320,3 +320,10 @@ if($('comparison')){
   $('default').onclick=()=>{inputs.forEach(el=>el.value=el.defaultValue);update()}
   update()
 }
+
+// The explorer can be served without the directory on any static host.
+fetch('open-effort.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null).then(info=>{
+  if(info?.name==='Open Effort')return
+  for(const entry of document.querySelectorAll('[data-hub]'))entry.hidden=true
+  for(const brand of document.querySelectorAll('a.brand'))brand.href='journalism.html'
+})

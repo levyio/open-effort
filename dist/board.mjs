@@ -50,7 +50,7 @@ function draw(){
       <p>After the trial, publish what worked and ask contributors which responsibilities should rotate. A separate charter would set appointments, terms, appeals and limits on authority.</p>
       <a href="#G03">Compare the governance options</a></article>
       <aside class="side ink"><h3>AI’s role</h3><p>Collect options, summarise evidence, flag objections and suggest tests. Only authorised humans can adopt a policy, delegate power or approve a release.</p>
-      <a href="${publicRepo}/blob/main/GOVERNANCE.md">Pilot rules</a></aside></div>`
+      <a href="GOVERNANCE.md">Pilot rules</a></aside></div>`
     return
   }
   if(tab==='record'){

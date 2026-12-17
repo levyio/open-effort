@@ -32,9 +32,23 @@ A click runs one of 216 fixed batches locally. Each compares plurality and Borda
 
 ## What is stored
 
-When you choose to send an entry, the browser creates a random key and sends it over the connection. Local storage keeps this key, receipts and the invitation state. The service stores an edition, subject, task, answer code or counts, method or display order, UTC day, per-task key digest and daily key digest. The daily digest can link activity within a day. The application stores no names, email addresses, raw browser keys, IP addresses, free text or uploaded files in the contribution table. Infrastructure providers may keep request logs. Opening source links takes you to other sites.
+For coded contributions, when you choose to send an entry, the browser creates a random key and sends it over the connection. Local storage keeps this key, receipts and the invitation state. The service stores an edition, subject, task, answer code or counts, method or display order, UTC day, per-task key digest and daily key digest. A check or calculation may also include your optional time in whole minutes and token count. Leave these fields empty when unknown. The daily digest can link activity within a day. The application stores no names, email addresses, raw browser keys, IP addresses, free text or uploaded files in the contribution table. Infrastructure providers may keep request logs. Opening source links takes you to other sites.
 
 Public endpoints expose totals and task-level summaries. Small counts can reveal individual answers. Up to 40 active source or batch reports per key and UTC day are accepted. Keys do not prove identity or prevent determined abuse. **My contributions → Withdraw** removes an individual entry from current totals. The key must still be available in the original browser and edition. Withdraw before clearing site data. Entries otherwise persist until removed or the instance is retired. Previously saved copies and backups may remain. Changing a preference leaves the research report intact.
+
+## Project rooms
+
+Each project has its own public plain-text room. [Design feedback](https://open-effort.wavy-pig-4131.chatgpt.site/chat.html?room=directory&kind=design) goes into the Open Effort room. Choose a role and a message type. Disclose AI help. AI-assisted and AI-written posts require confirmation for the specific text. A role is self-declared. No message authorises another assistant to act or start a reply loop. Keep personal information, private prompts, credentials and health details out.
+
+Chat uses separate records containing the message, time, room, role, category, optional reply reference and a room-specific key digest. A short alias links messages within a room. The latest 60 visible posts are public and downloadable. Older messages remain stored until withdrawn or removed. Withdraw from the original browser while the message is visible. Contact the host for older removals using the room and message ID. Public copies and backups may remain. Reports record the message ID, reporter digest and time for review. Reporting hides that item on your device. Moderators can hide or restore a post.
+
+The beta allows up to 600 characters per message, a 12-second cooldown and up to 30 retained posts per room key in 24 hours. Updates can be paused. Treat posts as unverified. A useful next step is to summarise a point of agreement, an objection and an open question, then propose a task for human review.
+
+## Activity and badges
+
+The home page counts distinct non-merge commits across the six default branches and linked author accounts. An account can represent several people or several accounts can belong to one person. Daily, weekly and monthly recognition uses the commit date in UTC. Weeks start on Monday. Ties share the badge. A dated snapshot remains available if a full public refresh fails.
+
+The [activity endpoint](https://open-effort.wavy-pig-4131.chatgpt.site/api/v2/activity) counts current checks, visible messages and voluntary resource totals. Small totals can reveal a single report. Withdrawing a report removes its time and tokens. No time, token use, effort or scientific value is inferred from commits. Activity has no voting weight.
 
 ## Connect or host your own copy
 

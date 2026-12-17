@@ -5,11 +5,12 @@ import {readFileSync,readdirSync} from 'node:fs'
 import {extname} from 'node:path'
 import {open} from './sqlite.mjs'
 import {handle} from './community.mjs'
+import {validate} from './catalogue.mjs'
 const folder=new URL('../dist/',import.meta.url)
-const files=new Set(readdirSync(folder,{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(n=>/\.(html|css|mjs|json|svg)$/.test(n)))
+const files=new Set(readdirSync(folder,{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(n=>/\.(html|css|mjs|json|svg|md)$/.test(n)))
 const get=name=>readFileSync(new URL(name,folder))
-const data=JSON.parse(get('api/v1/episodes.json')),projects=JSON.parse(get('projects.json'))
-const types={'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml'}
+const data=JSON.parse(get('api/v1/episodes.json')),projects=await validate()
+const types={'.md':'text/markdown','.html':'text/html','.css':'text/css','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml'}
 const port=Number(process.env.PORT||8000),base=new URL(process.env.ORIGIN||'http://127.0.0.1:'+port)
 const db=open(process.env.DATABASE||'open-effort.sqlite')
 createServer(async(req,res)=>{

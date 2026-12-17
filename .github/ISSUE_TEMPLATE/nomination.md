@@ -1,17 +1,25 @@
 ---
 name: Nominate a public project
-about: Suggest an open project to explore together
+about: Propose a project that can be joined from one Markdown file.
 title: "Nomination · "
 ---
 
-## Public GitHub repository
+## Public source and revision
 
-## What question should people investigate?
+Link to a public repository or mirror, the root AGENTS.md and the open licence. Disclose any relationship.
 
-## What is the starting thesis? What might challenge it?
+## Question and starting thesis
 
-## Who could benefit? Who could be left out?
+What could challenge the thesis? Who could benefit? Who could be left out?
 
-## What small step could a contributor take?
+## Offline step
 
-If available, link the task, progress map, licensing terms and review process. Disclose any relationship to the project. Exclude private information.
+Describe what someone can do with this file alone, how to check the work, and how to pass it to another person or AI. State the time budget and what materials are included.
+
+## Review
+
+- [ ] A new participant can start, finish a private draft and hand it off without a provider, account, network, key or installed package.
+- [ ] AGENTS.md holds all agent rules. An optional tool can be replaced without losing work.
+- [ ] The work map, consent, safeguards, sources, dissent and independent human review are documented.
+
+A vote and a nomination are proposals. Apply the same review to founder additions, imports, voted projects and third-party submissions.

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import {instance,catalogue} from './portable-core.mjs'
 import {GITHUB} from './core.mjs'
 import {states,report,markdown,directory} from './queue.mjs'
 const $=id=>document.getElementById(id)
@@ -59,6 +60,7 @@ function render(){
     const tasks=p.tasks.filter(t=>!state||t.state===state)
     if(!tasks.length&&state)continue
     const section=el('article'),head=el('div','','heading'),links=el('div','','tools')
+    links.append(link('AGENTS.md','portable.html?project='+p.id),link('Chat','chat.html?room='+p.id))
     links.append(link('Progress map',p.map_url),link('Pull requests',GITHUB+p.repo+'/pulls'))
     if(p.revision)links.append(link('Revision '+p.revision.slice(0,7),GITHUB+p.repo+'/blob/'+p.revision+'/PROGRESS.md'))
     if(p.id!=='directory')links.append(link('Help out','./#match/'+p.id))
@@ -102,17 +104,20 @@ async function refresh(){
   $('checked').textContent='Checking progress maps and GitHub issues…'
   try{
     if(!catalog){
-      const res=await fetch('projects.json')
-      if(!res.ok)throw Error('Missing catalogue')
-      catalog=await res.json()
+      catalog=await catalogue()
       for(const p of [...catalog,directory])$('project').add(new Option(p.title,p.id))
       for(const s of states)$('state').add(new Option(s,s))
       const q=new URLSearchParams(location.search)
       if([...catalog,directory].some(p=>p.id===q.get('project')))$('project').value=q.get('project')
     }
+    const live=(await instance()).github
     data=await report(catalog)
     $('checked').textContent=(data.complete?'Checked':'Partial check')+' · '+new Date(data.checked_at).toLocaleString()+' · '+data.projects.length+' repositories'
-    if(!data.complete){
+    if(!live){
+      $('checked').textContent='Local task maps · '+data.projects.length+' repositories · online claims unverified'
+      $('alert').hidden=false
+      $('alert').replaceChildren(link('Take a private offline step with any assistant','portable.html'))
+    }else if(!data.complete){
       $('alert').hidden=false
       $('alert').textContent='Some GitHub checks failed. Unverified tasks are shown for reference only. Recheck the issue, discussion and pull requests before starting. '
       $('alert').append(link('See the dated launch report','launch-report.json'))

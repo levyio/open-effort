@@ -33,7 +33,8 @@
     ],
     "question": "Can moving a magnified word help someone with central vision loss read more accurately than ordinary zoom?",
     "thesis": "At the same magnification, placing the word in a usable part of the visual field may help some readers. A comparison could also find no advantage or more fatigue.",
-    "alternative": "A reader might prefer a fixed location, or a different aid altogether. Which everyday task should decide?"
+    "alternative": "A reader might prefer a fixed location, or a different aid altogether. Which everyday task should decide?",
+    "guide_sha256": "70432c5e250fe532b5e0b7450ccd1c6493f17d0f67abc72f6a70882f12c443ff"
   },
   {
     "id": "democracy",
@@ -81,7 +82,8 @@
     ],
     "question": "How can we live together as equals when we disagree?",
     "thesis": "A majority can decide a question, but it cannot decide whose rights count. A healthy democracy asks everyone to give ground sometimes, without always asking the same people to yield.",
-    "alternative": "Does shared compromise produce better decisions, or sometimes just widespread frustration?"
+    "alternative": "Does shared compromise produce better decisions, or sometimes just widespread frustration?",
+    "guide_sha256": "7b6bafd86b5c4558c3cf34181fa5656a76084265a9c9b292a0d2e4a80d672a42"
   },
   {
     "title": "Retinal cell replacement",
@@ -117,7 +119,8 @@
     ],
     "question": "What would show that replacement retinal cells add useful vision?",
     "thesis": "A new light response linked to a practical visual task could help distinguish new function from protection of the vision that remains.",
-    "alternative": "Could protecting existing cells matter more to some people than replacing lost cells?"
+    "alternative": "Could protecting existing cells matter more to some people than replacing lost cells?",
+    "guide_sha256": "e93a070f36dcc0cbc3760068c40d167b31b975aeeb92d040b84e4526432923b7"
   },
   {
     "title": "Inner-ear hair cell regeneration",
@@ -153,7 +156,8 @@
     ],
     "question": "What would count as meaningful hearing improvement if lost inner-ear hair cells could be replaced?",
     "thesis": "A change in hearing thresholds may tell only part of the story. Measures chosen by people affected, such as understanding speech in noise, could reveal different outcomes.",
-    "alternative": "Which outcomes matter to people who do not seek a medical intervention?"
+    "alternative": "Which outcomes matter to people who do not seek a medical intervention?",
+    "guide_sha256": "1bc14a517358f0f5e4fb289f13b7c853266904aa46310d06d426fb170080a6bd"
   },
   {
     "id": "journalism",
@@ -201,6 +205,7 @@
         15,
         "Suggest a way to code a fictional programme or video"
       ]
-    ]
+    ],
+    "guide_sha256": "12c846645e6309d2c152183f53bbe36e389f89f683a00c0dd0db9a5cd6a8f481"
   }
 ]

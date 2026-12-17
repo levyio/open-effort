@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // One public, read-only protocol for the directory, dashboard and command line.
+import {verify,instance} from './portable-core.mjs'
 import {API,GITHUB,HUB,status} from './core.mjs'
 export const directory={repo:HUB,id:'directory',title:'Open Effort directory',tasks:[
+  [17, "design", 5, "Test the beta name in one or two languages"],
+  [18, "design", 10, "Check the beta logo at small sizes and in one colour"],
+  [19, "design", 5, "Report one confusing step or improvement in the beta"],
   [4,'accessibility',10,'Check the mobile contribution form'],
   [5,'software',25,'Test a tied vote and a missing vote count'],
   [6,'language',15,'Make the nomination instructions easier to translate']
@@ -21,7 +25,9 @@ export function readMap(markdown,repo){
   if(!tasks.length&&!lines.includes('<!-- empty-queue -->'))throw Error('Missing map')
   return tasks
 }
+let settings
 export async function gh(path){
+  if(typeof window!=='undefined'&&(await (settings??=instance())).github!==true)throw Error('Local mode')
   const res=await fetch(API+path,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)})
   if(!res.ok)throw Error('GitHub unavailable')
   return res.json()
@@ -44,6 +50,7 @@ export async function projectReport(project,fetcher=gh){
   let tasks=project.tasks, map_sha=null, revision=null
   const map_url=GITHUB+repo+'/blob/main/PROGRESS.md'
   try{
+    if(project.source)throw Error('Local catalogue entry')
     const branch=await fetcher(repo+'/branches/main')
     const sha=branch.commit?.sha
     if(!/^[a-f0-9]{40}$/.test(sha))throw Error('Missing revision')
@@ -51,6 +58,11 @@ export async function projectReport(project,fetcher=gh){
     const payload=await fetcher(repo+'/contents/PROGRESS.md?ref='+revision)
     if(payload.encoding!=='base64'||!/^[a-f0-9]{40}$/.test(payload.sha))throw Error('Missing map')
     const md=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(payload.content),ch=>ch.charCodeAt(0)))
+    if(id!=='directory'){
+      const source=await fetcher(repo+'/contents/AGENTS.md?ref='+revision)
+      if(source.encoding!=='base64')throw Error('Missing guide')
+      await verify(project,new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(source.content),c=>c.charCodeAt(0))))
+    }
     const rows=readMap(md,repo)
     // The open parallel exercise has a separate block queue, never a project-wide lease.
     for(const t of project.tasks.filter(t=>t[1]==='compute')){

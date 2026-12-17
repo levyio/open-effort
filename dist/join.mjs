@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import {catalogue} from './portable-core.mjs'
 import {preview,designPrompt,designOrder} from "./design.mjs"
 import {selectUnit,orderedChoices,makePlan,reasons,modes} from './join-core.mjs'
 import {compute} from './core.mjs'
@@ -216,7 +217,7 @@ function showTask(id){
     $('confirm').innerHTML=`<h3>${t('Before you share','Avant de publier')}</h3>
     <div class="note"><strong>${tr.title} · ${tr[entry.answer[0]]}</strong><br><strong>${tr.description} · ${tr[entry.answer[1]]}</strong><br>${f.has('help')?t('AI-assisted','Avec IA'):t('Without AI','Sans IA')}</div>
     <p>${t('Your answers and use of AI will count towards public totals. The first pair of answers stays hidden until a second check arrives.','Vos réponses et le recours à une IA alimentent les totaux publics. Les premières réponses restent masquées jusqu’au deuxième avis.')}</p>
-    <small>${sharedNote}</small>
+    <small>${sharedNote}</small>${optionalWork()}
     <div class="actions"><button id="submit" class="primary">${t('Publish this check','Publier ma vérification')}</button><button id="edit" class="border">${t('Edit','Modifier')}</button></div>`
     $('submit').onclick=()=>submitWork(entry)
     $('edit').onclick=()=>{$('confirm').replaceChildren();$('check').hidden=false;say('')}
@@ -260,7 +261,19 @@ function resultNote(state){
     unclear:t('The evidence is incomplete. An unavailable field is never counted as a negative.','Les preuves sont incomplètes. Un champ inaccessible ne compte jamais comme une absence.')
   }[state]
 }
+function optionalWork(){
+  return `<details><summary>${t('Share time or tokens (optional)','Indiquer le temps ou les jetons (facultatif)')}</summary>
+  <p class="small">${t('Use actual figures for this task only. Leave unknowns blank. Public totals can reveal a single report.','Indiquez les chiffres réels pour cette tâche. Laissez les inconnues vides. Les totaux publics peuvent révéler une réponse isolée.')}</p>
+  <div class="grid"><label>${t('Minutes spent','Minutes consacrées')}<input type="number" step="1" min="0" max="1440" id="workMinutes"></label>
+  <label>${t('AI tokens used','Jetons IA utilisés')}<input type="number" step="1" min="0" max="10000000" id="workTokens"></label></div></details>`
+}
 async function submitWork(item){
+  item={...item}
+  for(const [id,k] of [['workMinutes','minutes'],['workTokens','tokens']]){
+    const f=$(id)
+    if(!f.reportValidity())return
+    if(f.value!=='')item[k]=f.valueAsNumber
+  }
   if($('edit'))$('edit').disabled=true
   if(!await change('submit',item,$('submit'))){if($('edit'))$('edit').disabled=false;return}
   $('design')?.remove()
@@ -293,7 +306,7 @@ function computer(id){
     $('run').disabled=true
     const {same,different,tied}=compute(Number(id))
     $('output').innerHTML=`<div class="note"><strong>${t('Batch','Lot')} ${id}</strong><p>${same} ${t('same winner','même vainqueur')} · ${different} ${t('different','différent')} · ${tied} ${t('ties','égalités')}</p></div>
-      <p class="small">${sharedNote}</p><div class="actions"><button class="primary" id="submit">${t('Publish these three counts','Publier ces trois nombres')}</button>
+      <p class="small">${sharedNote}</p>${optionalWork()}<div class="actions"><button class="primary" id="submit">${t('Publish these three counts','Publier ces trois nombres')}</button>
       ${link('./',t('Keep private','Garder privé'),'border')}</div>`
     $('submit').onclick=()=>submitWork({edition,topic:'computer',task:id,answer:[same,different,tied].join(' '),method:'local'})
   }
@@ -406,7 +419,7 @@ function assistant(){
     <aside><section class="side ink"><h3>${t('Nothing has been scheduled','Rien n’est programmé')}</h3>
     <p>${t('Paste the request into an assistant you trust. Check its next run and how to cancel. No payment, posting, voting or account sharing.','Collez la demande dans un assistant de confiance. Vérifiez la prochaine exécution et la procédure d’annulation. Aucun paiement, envoi, vote ou partage de compte.')}</p></section>
     <section class="side"><h3>${t('Use another tool','Autre outil')}</h3><p>${t('Any client can read the public task format. If the task is unavailable, the assistant must stop.','Tout client peut lire le format public. Si la tâche est indisponible, l’assistant doit s’arrêter.')}</p>
-    ${link('open-effort.json',t('Open protocol','Protocole ouvert'))}</section></aside></div>`
+    ${link('portable.html',t('Work offline with AGENTS.md','Travailler hors ligne avec AGENTS.md'))}<br>${link('open-effort.json',t('Open protocol','Protocole ouvert'))}</section></aside></div>`
   let plan
   function update(){
     const settings=Object.fromEntries(['scope','topic','level','cadence','day','hour','minutes'].map(k=>[k,$(k).value]))
@@ -435,7 +448,7 @@ async function start(){
   navigation()
   panel.textContent=t('Checking the project…','Chargement du projet…')
   try{
-    [data,projects]=await Promise.all([read('api/v1/episodes.json'),read('projects.json')])
+    [data,projects]=await Promise.all([read('api/v1/episodes.json'),catalogue()])
     edition='oe2-'+data.snapshot
     topic=mode==='computer'||(mode==='results'&&q.get('topic')==='computer')?'computer':
       Object.hasOwn(data.dictionary,q.get('topic'))?q.get('topic'):'Israel'

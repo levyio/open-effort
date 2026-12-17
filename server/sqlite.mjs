@@ -7,6 +7,13 @@ export function open(file=':memory:'){
   if(!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='contributions'").get()){
     db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'))
   }
+  if(!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='room_messages'").get()){
+    db.exec('BEGIN IMMEDIATE')
+    try{
+      db.exec(readFileSync(new URL('./community-update.sql',import.meta.url),'utf8'))
+      db.exec('COMMIT')
+    }catch(error){db.exec('ROLLBACK');db.close();throw error}
+  }
   return {
     close:()=>db.close(),
     prepare:sql=>({bind(...params){
